@@ -15,6 +15,9 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
@@ -39,11 +42,17 @@ public class JdkHttpAdapter {
     private static final String PREFIX = "/api/";
 
     private final Router router;
+    private final Path webRoot;
     private HttpServer server;
     private ExecutorService pool;
 
     public JdkHttpAdapter(Router router) {
+        this(router, null);
+    }
+
+    public JdkHttpAdapter(Router router, Path webRoot) {
         this.router = router;
+        this.webRoot = webRoot == null ? null : webRoot.toAbsolutePath().normalize();
     }
 
     public void start(String host, int port) throws IOException {
@@ -66,6 +75,7 @@ public class JdkHttpAdapter {
     }
 
     private void exchange(HttpExchange ex) throws IOException {
+        if (webRoot != null && serveStatic(ex)) return;
         ApiResponse res;
         try {
             res = dispatch(ex);
@@ -115,6 +125,52 @@ public class JdkHttpAdapter {
         ApiRequest req = new ApiRequest(method, rawPath, m.params(), parseQuery(ex.getRequestURI().getRawQuery()),
                 headers, body);
         return m.handler().handle(req);
+    }
+
+
+    /** Serves the Vite production bundle and falls back to index.html for client-side routes. */
+    private boolean serveStatic(HttpExchange ex) throws IOException {
+        String method = ex.getRequestMethod().toUpperCase(Locale.ROOT);
+        String raw = ex.getRequestURI().getRawPath();
+        if (raw == null || raw.startsWith(PREFIX)) return false;
+        if (!method.equals("GET") && !method.equals("HEAD")) {
+            sendStatic(ex, 405, new byte[0], "text/plain; charset=utf-8");
+            return true;
+        }
+        String decoded;
+        try { decoded = percentDecode(raw); }
+        catch (BadRequest bad) { sendStatic(ex, 400, bad.getMessage().getBytes(StandardCharsets.UTF_8), "text/plain; charset=utf-8"); return true; }
+        if (decoded.contains("\\") || decoded.indexOf('\0') >= 0) {
+            sendStatic(ex, 400, new byte[0], "text/plain; charset=utf-8"); return true;
+        }
+        Path candidate = webRoot.resolve(decoded.replaceFirst("^/+", "")).normalize();
+        if (!candidate.startsWith(webRoot)) { sendStatic(ex, 400, new byte[0], "text/plain; charset=utf-8"); return true; }
+        if (Files.isDirectory(candidate)) candidate = candidate.resolve("index.html");
+        if (!Files.isRegularFile(candidate)) candidate = webRoot.resolve("index.html");
+        if (!Files.isRegularFile(candidate)) { sendStatic(ex, 404, new byte[0], "text/plain; charset=utf-8"); return true; }
+        byte[] bytes = Files.readAllBytes(candidate);
+        String name = candidate.getFileName().toString().toLowerCase(Locale.ROOT);
+        String type = name.endsWith(".html") ? "text/html; charset=utf-8"
+                : name.endsWith(".js") ? "text/javascript; charset=utf-8"
+                : name.endsWith(".css") ? "text/css; charset=utf-8"
+                : name.endsWith(".svg") ? "image/svg+xml"
+                : name.endsWith(".png") ? "image/png"
+                : name.endsWith(".webp") ? "image/webp"
+                : name.endsWith(".jpg") || name.endsWith(".jpeg") ? "image/jpeg"
+                : name.endsWith(".ico") ? "image/x-icon"
+                : name.endsWith(".woff2") ? "font/woff2" : "application/octet-stream";
+        sendStatic(ex, 200, bytes, type);
+        return true;
+    }
+
+    private static void sendStatic(HttpExchange ex, int status, byte[] bytes, String type) throws IOException {
+        var h = ex.getResponseHeaders();
+        h.set("X-Content-Type-Options", "nosniff"); h.set("Referrer-Policy", "no-referrer");
+        h.set("X-Frame-Options", "DENY"); h.set("Content-Type", type);
+        h.set("Cache-Control", type.startsWith("text/html") ? "no-store" : "public, max-age=3600");
+        if (ex.getRequestMethod().equalsIgnoreCase("HEAD")) ex.sendResponseHeaders(status, -1);
+        else { ex.sendResponseHeaders(status, bytes.length); try (OutputStream os = ex.getResponseBody()) { os.write(bytes); } }
+        ex.close();
     }
 
     static int statusFor(ServiceException e) {

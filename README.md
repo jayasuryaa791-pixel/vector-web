@@ -77,6 +77,9 @@ Configuration is through environment variables (see `.env.example`):
 | `VECTOR_PORT` | `8080` | Port |
 | `VECTOR_BIND` | `127.0.0.1` | Only this computer can connect by default |
 | `VECTOR_DATA_DIR` | `data-store` | Where profiles and an imported snapshot are kept |
+| `DATABASE_URL` | *(unset)* | PostgreSQL JDBC URL; when set, profiles are stored in PostgreSQL |
+| `DATABASE_USER` / `DATABASE_PASSWORD` | *(unset)* | Optional separate PostgreSQL credentials |
+| `VECTOR_WEB_DIR` | *(unset)* | Directory containing the built frontend; enables static frontend serving |
 | `VECTOR_CURATOR_TOKEN` | *(unset)* | Enables curator import and reset. At least 16 characters. Server-side only |
 
 The API is documented in [`backend/API.md`](backend/API.md).
@@ -173,13 +176,15 @@ It writes screenshots and an API transcript to `e2e/artifacts/`.
 | `JsonTests` | Malformed input, escaping, Unicode, null values, depth limit, writer rules | 58 / 58 |
 | `ApiTests` | Real HTTP requests to a running server: every endpoint's success and error cases, path traversal, body limits, curator token handling, 8 parallel writes, restart persistence, damaged storage | 170 / 170 |
 
-## Deployment (not done yet)
+## Deployment
 
-Planned free setup (no card needed for either):
+The deployment bundle includes a Dockerfile and Render Blueprint. The container builds the frontend, compiles the Java API, and serves both from one HTTPS origin. When `DATABASE_URL` is set, profiles use PostgreSQL; without it, the local JSON adapter remains in use for development and tests.
+
+**Important security limitation:** Vector still has no user authentication. Profile IDs are bearer credentials. Treat a public deployment as a demonstration only, use synthetic data, and do not enter personal or sensitive information. Add real authentication and authorization before production use.
+
+Planned free setup (provider limits and pricing can change):
 
 - **Render free web service (Docker):** the Java server serves both the built React app and the API from one HTTPS address. It auto-deploys on every push to GitHub. Free services sleep after 15 minutes idle, and the first visit after that takes about a minute.
 - **Neon free Postgres:** stores the profiles. Render's disk is wiped on every restart, so the current JSON-file storage can't be used there.
 
-Code still needed: a `JdbcStudentRepository` behind the existing `StudentRepository` interface, and static-file serving in the HTTP adapter. Domain logic, API contract and scoring stay unchanged.
-
-Accounts needed from the owner: GitHub, Render and Neon.
+The PostgreSQL adapter uses the existing versioned `StudentCodec`; domain logic, API contract and scoring stay unchanged. Render's free service may sleep after inactivity, and its local filesystem is ephemeral; profile persistence therefore depends on Neon being configured correctly.

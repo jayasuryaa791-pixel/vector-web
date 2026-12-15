@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vector
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: VECTOR_PORT
+        value: "8080"
+      - key: VECTOR_BIND
+        value: "0.0.0.0"
+      - key: VECTOR_WEB_DIR
+        value: /app/web
+      - key: VECTOR_DATA_DIR
+        value: /tmp/vector-data
+      - key: DATABASE_URL
+        sync: false

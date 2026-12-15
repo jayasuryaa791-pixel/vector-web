@@ -9,6 +9,8 @@ import com.vector.api.handlers.RoleHandlers;
 import com.vector.api.http.JdkHttpAdapter;
 import com.vector.api.http.Router;
 import com.vector.service.JsonFileStudentRepository;
+import com.vector.service.JdbcStudentRepository;
+import com.vector.service.StudentRepository;
 import com.vector.service.VectorService;
 
 import java.io.IOException;
@@ -32,7 +34,14 @@ public final class ApiServer {
     private final VectorService service;
 
     public ApiServer(Path dataDir, String curatorToken) {
-        JsonFileStudentRepository repo = new JsonFileStudentRepository(dataDir.resolve("profiles"));
+        this(dataDir, curatorToken, null, null, null, null);
+    }
+
+    public ApiServer(Path dataDir, String curatorToken, String databaseUrl, String databaseUser,
+                     String databasePassword, Path webRoot) {
+        StudentRepository repo = databaseUrl == null || databaseUrl.isBlank()
+                ? new JsonFileStudentRepository(dataDir.resolve("profiles"))
+                : new JdbcStudentRepository(databaseUrl, databaseUser, databasePassword);
         this.service = new VectorService(repo, dataDir.toAbsolutePath(), curatorToken);
         Router router = new Router();
         new MetaHandlers(service).register(router);
@@ -41,7 +50,7 @@ public final class ApiServer {
         new RoadmapHandlers(service).register(router);
         new OpportunityHandlers(service).register(router);
         new CuratorHandlers(service).register(router);
-        this.adapter = new JdkHttpAdapter(router);
+        this.adapter = new JdkHttpAdapter(router, webRoot);
     }
 
     public ApiServer start(String host, int port) throws IOException {
@@ -67,7 +76,12 @@ public final class ApiServer {
         Path data = Paths.get(env("VECTOR_DATA_DIR", "data-store"));
         Files.createDirectories(data);
         String token = System.getenv("VECTOR_CURATOR_TOKEN");
-        ApiServer server = new ApiServer(data, token).start(host, port);
+        String databaseUrl = System.getenv("DATABASE_URL");
+        String databaseUser = System.getenv("DATABASE_USER");
+        String databasePassword = System.getenv("DATABASE_PASSWORD");
+        String webDir = System.getenv("VECTOR_WEB_DIR");
+        Path webRoot = webDir == null || webDir.isBlank() ? null : Paths.get(webDir);
+        ApiServer server = new ApiServer(data, token, databaseUrl, databaseUser, databasePassword, webRoot).start(host, port);
         System.out.println("Vector API listening on http://" + host + ":" + server.port() + "/api/v1/health");
         System.out.println("Data folder: " + data.toAbsolutePath());
         if (!server.service().curatorEnabled()) {
@@ -76,7 +90,8 @@ public final class ApiServer {
         } else {
             System.out.println("Curator actions are enabled.");
         }
-        System.out.println("PROTOTYPE: no login, local file storage. Not for public deployment.");
+        System.out.println(databaseUrl == null || databaseUrl.isBlank() ? "Storage: local JSON files." : "Storage: PostgreSQL.");
+        System.out.println("WARNING: profile IDs are not authentication; do not store sensitive information.");
         Runtime.getRuntime().addShutdownHook(new Thread(server::stop));
     }
 
