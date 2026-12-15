@@ -1,0 +1,1797 @@
+# Vector roadmap library
+# ------------------------------------------------------------------
+# Every URL below was opened and checked on the date in `verified`.
+# Cost: FREE, FREEMIUM (useful free tier, paid extras), PAID.
+# Stage `area` + `level`: the skill area this stage builds and the level
+# (1-3) it brings you to. If the skill check shows you are already at
+# that level, the planner marks the stage as covered (skim only).
+# Lists use "; " as the separator.
+# ------------------------------------------------------------------
+
+# ============================== RESOURCES ==============================
+
+[resource cs50x]
+title=CS50x: Introduction to Computer Science
+provider=Harvard University
+url=https://cs50.harvard.edu/x/
+type=COURSE
+cost=FREE
+note=Free to take; a verified certificate via edX is optional and paid.
+
+[resource cs50p]
+title=CS50's Introduction to Programming with Python
+provider=Harvard University
+url=https://cs50.harvard.edu/python/
+type=COURSE
+cost=FREE
+
+[resource py-tutorial]
+title=The Python Tutorial
+provider=Python Software Foundation
+url=https://docs.python.org/3/tutorial/
+type=DOCS
+cost=FREE
+
+[resource dev-java]
+title=Dev.java learning tutorials
+provider=Oracle
+url=https://dev.java/learn/
+type=DOCS
+cost=FREE
+
+[resource java-mooc]
+title=Java Programming MOOC
+provider=University of Helsinki
+url=https://java-programming.mooc.fi/
+type=COURSE
+cost=FREE
+
+[resource git-book]
+title=Pro Git
+provider=git-scm.com
+url=https://git-scm.com/book/en/v2
+type=BOOK
+cost=FREE
+
+[resource lgb]
+title=Learn Git Branching
+provider=learngitbranching.js.org
+url=https://learngitbranching.js.org/
+type=PRACTICE
+cost=FREE
+
+[resource missing]
+title=The Missing Semester of Your CS Education
+provider=MIT
+url=https://missing.csail.mit.edu/
+type=COURSE
+cost=FREE
+
+[resource neetcode]
+title=NeetCode roadmap
+provider=NeetCode
+url=https://neetcode.io/roadmap
+type=PRACTICE
+cost=FREEMIUM
+
+[resource cses]
+title=CSES Problem Set
+provider=CSES
+url=https://cses.fi/problemset/
+type=PRACTICE
+cost=FREE
+
+[resource visualgo]
+title=VisuAlgo
+provider=National University of Singapore
+url=https://visualgo.net/en
+type=TOOL
+cost=FREE
+
+[resource leetcode]
+title=LeetCode problem set
+provider=LeetCode
+url=https://leetcode.com/problemset/
+type=PRACTICE
+cost=FREEMIUM
+
+[resource tih]
+title=Tech Interview Handbook
+provider=techinterviewhandbook.org
+url=https://www.techinterviewhandbook.org/
+type=GUIDE
+cost=FREE
+
+[resource sdp]
+title=The System Design Primer
+provider=GitHub · donnemartin
+url=https://github.com/donnemartin/system-design-primer
+type=GUIDE
+cost=FREE
+
+[resource ddia]
+title=Designing Data-Intensive Applications
+provider=O'Reilly · Martin Kleppmann
+url=https://dataintensive.net/
+type=BOOK
+cost=PAID
+note=Paid book. Check your college library before buying.
+
+[resource rm-backend]
+title=Backend Developer Roadmap
+provider=roadmap.sh
+url=https://roadmap.sh/backend
+type=GUIDE
+cost=FREE
+
+[resource spring-rest]
+title=Building REST services with Spring
+provider=Spring
+url=https://spring.io/guides/tutorials/rest/
+type=DOCS
+cost=FREE
+
+[resource fastapi]
+title=FastAPI Tutorial - User Guide
+provider=FastAPI
+url=https://fastapi.tiangolo.com/tutorial/
+type=DOCS
+cost=FREE
+
+[resource mdn-http]
+title=Overview of HTTP
+provider=MDN Web Docs
+url=https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
+type=DOCS
+cost=FREE
+
+[resource pg-tutorial]
+title=PostgreSQL Tutorial
+provider=PostgreSQL
+url=https://www.postgresql.org/docs/current/tutorial.html
+type=DOCS
+cost=FREE
+
+[resource sqlbolt]
+title=SQLBolt interactive lessons
+provider=sqlbolt.com
+url=https://sqlbolt.com/
+type=PRACTICE
+cost=FREE
+
+[resource selectstar]
+title=Select Star SQL
+provider=selectstarsql.com
+url=https://selectstarsql.com/
+type=COURSE
+cost=FREE
+
+[resource cmu-db]
+title=CMU 15-445/645 Intro to Database Systems
+provider=Carnegie Mellon University
+url=https://15445.courses.cs.cmu.edu/
+type=COURSE
+cost=FREE
+note=University-level course; best after you are comfortable with SQL.
+
+[resource redis]
+title=Redis documentation
+provider=Redis
+url=https://redis.io/docs/latest/
+type=DOCS
+cost=FREE
+
+[resource mdn-learn]
+title=Learn web development
+provider=MDN Web Docs
+url=https://developer.mozilla.org/en-US/docs/Learn_web_development
+type=COURSE
+cost=FREE
+
+[resource webdev-css]
+title=Learn CSS
+provider=web.dev (Google)
+url=https://web.dev/learn/css
+type=COURSE
+cost=FREE
+
+[resource jsinfo]
+title=The Modern JavaScript Tutorial
+provider=javascript.info
+url=https://javascript.info/
+type=DOCS
+cost=FREE
+
+[resource react]
+title=React: Quick Start and Learn
+provider=react.dev
+url=https://react.dev/learn
+type=DOCS
+cost=FREE
+
+[resource ts]
+title=The TypeScript Handbook
+provider=TypeScript
+url=https://www.typescriptlang.org/docs/handbook/intro.html
+type=DOCS
+cost=FREE
+
+[resource odin]
+title=The Odin Project
+provider=The Odin Project
+url=https://www.theodinproject.com/
+type=COURSE
+cost=FREE
+
+[resource fem]
+title=Frontend Mentor challenges
+provider=Frontend Mentor
+url=https://www.frontendmentor.io/
+type=PRACTICE
+cost=FREEMIUM
+
+[resource a11y]
+title=Learn Accessibility
+provider=web.dev (Google)
+url=https://web.dev/learn/accessibility
+type=COURSE
+cost=FREE
+
+[resource rm-frontend]
+title=Frontend Developer Roadmap
+provider=roadmap.sh
+url=https://roadmap.sh/frontend
+type=GUIDE
+cost=FREE
+
+[resource kotlin]
+title=Get started with Kotlin
+provider=JetBrains
+url=https://kotlinlang.org/docs/getting-started.html
+type=DOCS
+cost=FREE
+
+[resource android-basics]
+title=Android Basics with Compose
+provider=Android Developers (Google)
+url=https://developer.android.com/courses/android-basics-compose/course
+type=COURSE
+cost=FREE
+
+[resource android-arch]
+title=Guide to app architecture
+provider=Android Developers (Google)
+url=https://developer.android.com/topic/architecture
+type=DOCS
+cost=FREE
+
+[resource rm-android]
+title=Android Developer Roadmap
+provider=roadmap.sh
+url=https://roadmap.sh/android
+type=GUIDE
+cost=FREE
+
+[resource khan-stats]
+title=Statistics and probability
+provider=Khan Academy
+url=https://www.khanacademy.org/math/statistics-probability
+type=COURSE
+cost=FREE
+
+[resource statquest]
+title=StatQuest with Josh Starmer
+provider=YouTube
+url=https://www.youtube.com/@statquest
+type=VIDEO
+cost=FREE
+
+[resource pandas]
+title=pandas: Getting started
+provider=pandas
+url=https://pandas.pydata.org/docs/getting_started/index.html
+type=DOCS
+cost=FREE
+
+[resource kaggle-learn]
+title=Kaggle Learn micro-courses
+provider=Kaggle
+url=https://www.kaggle.com/learn
+type=COURSE
+cost=FREE
+
+[resource powerbi]
+title=Power BI documentation
+provider=Microsoft Learn
+url=https://learn.microsoft.com/en-us/power-bi/
+type=DOCS
+cost=FREE
+
+[resource google-da]
+title=Google Data Analytics Professional Certificate
+provider=Coursera
+url=https://www.coursera.org/professional-certificates/google-data-analytics
+type=COURSE
+cost=PAID
+note=Subscription after a 7-day free trial (as shown on the course page). Optional.
+
+[resource rm-da]
+title=Data Analyst Roadmap
+provider=roadmap.sh
+url=https://roadmap.sh/data-analyst
+type=GUIDE
+cost=FREE
+
+[resource de-zoom]
+title=Data Engineering Zoomcamp
+provider=DataTalksClub (GitHub)
+url=https://github.com/DataTalksClub/data-engineering-zoomcamp
+type=COURSE
+cost=FREE
+
+[resource airflow]
+title=Airflow tutorials
+provider=Apache Airflow
+url=https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html
+type=DOCS
+cost=FREE
+
+[resource spark]
+title=Spark Quick Start
+provider=Apache Spark
+url=https://spark.apache.org/docs/latest/quick-start.html
+type=DOCS
+cost=FREE
+
+[resource kafka]
+title=Apache Kafka introduction
+provider=Apache Kafka
+url=https://kafka.apache.org/intro
+type=DOCS
+cost=FREE
+
+[resource coursera-ml]
+title=Machine Learning Specialization
+provider=Coursera · DeepLearning.AI
+url=https://www.coursera.org/specializations/machine-learning-introduction
+type=COURSE
+cost=PAID
+note=The course page gives mixed answers on free auditing; treat as paid unless you confirm otherwise.
+
+[resource sklearn]
+title=scikit-learn tutorials
+provider=scikit-learn
+url=https://scikit-learn.org/stable/tutorial/index.html
+type=DOCS
+cost=FREE
+
+[resource pytorch]
+title=PyTorch Tutorials
+provider=PyTorch
+url=https://docs.pytorch.org/tutorials/
+type=DOCS
+cost=FREE
+
+[resource fastai]
+title=Practical Deep Learning for Coders
+provider=fast.ai
+url=https://course.fast.ai/
+type=COURSE
+cost=FREE
+
+[resource d2l]
+title=Dive into Deep Learning
+provider=d2l.ai
+url=https://d2l.ai/
+type=BOOK
+cost=FREE
+
+[resource 3b1b-la]
+title=Essence of Linear Algebra
+provider=3Blue1Brown
+url=https://www.3blue1brown.com/topics/linear-algebra
+type=VIDEO
+cost=FREE
+
+[resource 3b1b-nn]
+title=Neural networks series
+provider=3Blue1Brown
+url=https://www.3blue1brown.com/topics/neural-networks
+type=VIDEO
+cost=FREE
+
+[resource hf-llm]
+title=Hugging Face LLM Course
+provider=Hugging Face
+url=https://huggingface.co/learn/llm-course
+type=COURSE
+cost=FREE
+
+[resource mlops-zoom]
+title=MLOps Zoomcamp
+provider=DataTalksClub (GitHub)
+url=https://github.com/DataTalksClub/mlops-zoomcamp
+type=COURSE
+cost=FREE
+
+[resource kaggle-comp]
+title=Kaggle competitions
+provider=Kaggle
+url=https://www.kaggle.com/competitions
+type=PRACTICE
+cost=FREE
+
+[resource rm-mlops]
+title=MLOps Roadmap
+provider=roadmap.sh
+url=https://roadmap.sh/mlops
+type=GUIDE
+cost=FREE
+
+[resource bandit]
+title=OverTheWire: Bandit
+provider=OverTheWire
+url=https://overthewire.org/wargames/bandit/
+type=PRACTICE
+cost=FREE
+
+[resource docker]
+title=Docker: Get started
+provider=Docker
+url=https://docs.docker.com/get-started/
+type=DOCS
+cost=FREE
+
+[resource k8s]
+title=Learn Kubernetes Basics
+provider=Kubernetes
+url=https://kubernetes.io/docs/tutorials/kubernetes-basics/
+type=DOCS
+cost=FREE
+
+[resource gha]
+title=GitHub Actions documentation
+provider=GitHub
+url=https://docs.github.com/en/actions
+type=DOCS
+cost=FREE
+
+[resource terraform]
+title=Terraform tutorials
+provider=HashiCorp
+url=https://developer.hashicorp.com/terraform/tutorials
+type=DOCS
+cost=FREE
+
+[resource prometheus]
+title=Prometheus: Getting started
+provider=Prometheus
+url=https://prometheus.io/docs/prometheus/latest/getting_started/
+type=DOCS
+cost=FREE
+
+[resource rm-devops]
+title=DevOps Roadmap
+provider=roadmap.sh
+url=https://roadmap.sh/devops
+type=GUIDE
+cost=FREE
+
+[resource aws-sb]
+title=AWS Skill Builder
+provider=Amazon Web Services
+url=https://skillbuilder.aws/
+type=COURSE
+cost=FREEMIUM
+
+[resource aws-ccp]
+title=AWS Certified Cloud Practitioner
+provider=Amazon Web Services
+url=https://aws.amazon.com/certification/certified-cloud-practitioner/
+type=CERT
+cost=PAID
+note=Exam fee shown as 100 USD on the page.
+
+[resource az900]
+title=Microsoft Certified: Azure Fundamentals
+provider=Microsoft Learn
+url=https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/
+type=CERT
+cost=PAID
+note=Paid exam; the Microsoft Learn study material is free.
+
+[resource gskills]
+title=Google Skills (formerly Cloud Skills Boost)
+provider=Google
+url=https://www.skills.google/
+type=COURSE
+cost=FREEMIUM
+
+[resource kurose]
+title=Computer Networking (Kurose & Ross) companion site
+provider=UMass Amherst
+url=https://gaia.cs.umass.edu/kurose_ross/index.php
+type=BOOK
+cost=FREEMIUM
+note=Lectures and labs on the site are free; the textbook itself is paid.
+
+[resource owasp]
+title=OWASP Top 10
+provider=OWASP Foundation
+url=https://owasp.org/www-project-top-ten/
+type=GUIDE
+cost=FREE
+
+[resource portswigger]
+title=Web Security Academy
+provider=PortSwigger
+url=https://portswigger.net/web-security
+type=PRACTICE
+cost=FREE
+
+[resource pico]
+title=picoCTF (now CyLab Security Academy)
+provider=Carnegie Mellon CyLab
+url=https://picoctf.org/
+type=PRACTICE
+cost=FREE
+
+[resource thm]
+title=TryHackMe
+provider=TryHackMe
+url=https://tryhackme.com/
+type=PRACTICE
+cost=FREEMIUM
+
+[resource wireshark]
+title=Wireshark documentation
+provider=Wireshark
+url=https://www.wireshark.org/docs/
+type=DOCS
+cost=FREE
+
+[resource secplus]
+title=CompTIA Security+
+provider=CompTIA
+url=https://www.comptia.org/certifications/security
+type=CERT
+cost=PAID
+
+[resource cryptopals]
+title=The Cryptopals Crypto Challenges
+provider=cryptopals.com
+url=https://cryptopals.com/
+type=PRACTICE
+cost=FREE
+
+[resource rm-cyber]
+title=Cyber Security Roadmap
+provider=roadmap.sh
+url=https://roadmap.sh/cyber-security
+type=GUIDE
+cost=FREE
+
+[resource arduino]
+title=Arduino Documentation
+provider=Arduino
+url=https://docs.arduino.cc/
+type=DOCS
+cost=FREE
+
+[resource freertos]
+title=FreeRTOS documentation
+provider=FreeRTOS
+url=https://www.freertos.org/
+type=DOCS
+cost=FREE
+
+[resource nand2tetris]
+title=Nand2Tetris: build a computer from first principles
+provider=nand2tetris.org
+url=https://www.nand2tetris.org/
+type=COURSE
+cost=FREE
+
+[resource i2c]
+title=I2C tutorial
+provider=SparkFun
+url=https://learn.sparkfun.com/tutorials/i2c
+type=GUIDE
+cost=FREE
+
+[resource hdlbits]
+title=HDLBits Verilog practice
+provider=01xz.net
+url=https://hdlbits.01xz.net/wiki/Main_Page
+type=PRACTICE
+cost=FREE
+
+[resource asicworld]
+title=ASIC World Verilog tutorial
+provider=asic-world.com
+url=https://www.asic-world.com/verilog/index.html
+type=GUIDE
+cost=FREE
+
+[resource chipverify]
+title=ChipVerify: VLSI, design and verification tutorials
+provider=ChipVerify
+url=https://www.chipverify.com/
+type=GUIDE
+cost=FREE
+
+[resource vacademy]
+title=Verification Academy
+provider=Siemens EDA
+url=https://verificationacademy.com/
+type=COURSE
+cost=FREE
+note=Free; some content needs a free account.
+
+[resource edaplay]
+title=EDA Playground (browser simulator)
+provider=EDA Playground
+url=https://www.edaplayground.com/
+type=TOOL
+cost=FREE
+note=Free; running simulations needs a free login.
+
+[resource iverilog]
+title=Icarus Verilog documentation
+provider=Icarus Verilog
+url=https://steveicarus.github.io/iverilog/
+type=TOOL
+cost=FREE
+
+[resource selenium]
+title=Selenium documentation
+provider=Selenium
+url=https://www.selenium.dev/documentation/
+type=DOCS
+cost=FREE
+
+[resource playwright]
+title=Playwright: Installation and first test
+provider=Playwright (Microsoft)
+url=https://playwright.dev/docs/intro
+type=DOCS
+cost=FREE
+
+[resource postman]
+title=Get started in Postman
+provider=Postman
+url=https://learning.postman.com/docs/introduction/overview/
+type=DOCS
+cost=FREEMIUM
+
+[resource k6]
+title=Grafana k6 documentation
+provider=Grafana Labs
+url=https://grafana.com/docs/k6/latest/
+type=DOCS
+cost=FREE
+
+[resource rm-qa]
+title=QA Roadmap
+provider=roadmap.sh
+url=https://roadmap.sh/qa
+type=GUIDE
+cost=FREE
+
+[resource momtest]
+title=The Mom Test
+provider=Rob Fitzpatrick
+url=https://www.momtestbook.com/
+type=BOOK
+cost=PAID
+
+[resource google-ux]
+title=Google UX Design Professional Certificate
+provider=Coursera
+url=https://www.coursera.org/professional-certificates/google-ux-design
+type=COURSE
+cost=PAID
+note=Subscription after a 7-day free trial (as shown on the course page). Optional.
+
+[resource rm-pm]
+title=Product Manager Roadmap
+provider=roadmap.sh
+url=https://roadmap.sh/product-manager
+type=GUIDE
+cost=FREE
+
+# ================================ STAGES ================================
+
+[stage prog-1]
+title=Programming foundations
+area=PROGRAMMING
+level=1
+hours=70
+concepts=Variables, types and expressions; conditionals and loops; functions and scope; arrays and strings; reading errors and debugging with print statements; breaking a problem into steps
+exercises=Write a grade calculator that reads marks and prints the VTU grade; Reverse words in a sentence without library helpers; Find the second-largest number in an array in one pass; Count character frequencies in a paragraph
+project=Hostel mess bill splitter
+deliver=A command-line program that reads who ate which meals for a month and prints each person's share, with input validation
+criteria=Can write a 50-line program without copying from a tutorial; Can explain what every line of your project does; Can find a bug from an error message on your own
+career=Every role in this app writes code at some level. This is the base everything else stands on, so it is worth doing properly rather than quickly.
+vtu=Programming in C (1st year); Python / Java electives
+resources=cs50x; cs50p; py-tutorial; java-mooc
+
+[stage prog-oop]
+title=Object-oriented programming in Java
+area=PROGRAMMING
+level=2
+hours=50
+prereq=prog-1
+concepts=Classes and objects; encapsulation and access modifiers; inheritance and abstract classes; interfaces and polymorphism; collections (List, Map, Set); exceptions; organising code into packages
+exercises=Model a library with Book, Member and Loan classes; Replace a chain of if-else with polymorphic classes; Use a HashMap to count word frequency in a file; Write a custom exception for invalid input
+project=Campus event registration system
+deliver=A Java console or Swing app with at least five classes, one abstract base class, file-based saving and clear error handling
+criteria=Can explain encapsulation, inheritance and polymorphism with your own code; Chooses List vs Map vs Set for a reason; Your project survives bad input without crashing
+career=Large codebases in companies are organised around these ideas. Interviewers for SDE, Android and SDET roles routinely ask OOP design questions.
+vtu=Object Oriented Programming with Java
+resources=java-mooc; dev-java
+
+[stage prog-py]
+title=Python for real work
+area=PROGRAMMING
+level=2
+hours=40
+prereq=prog-1
+concepts=Lists, dicts, sets and comprehensions; functions and modules; file and CSV handling; virtual environments and pip; exceptions; writing small scripts that automate a task
+exercises=Parse a CSV of attendance and list students below 75%; Write a script that renames files in a folder by date; Fetch JSON from a public API and summarise it; Write unit tests for one of your functions
+project=Attendance shortage tracker
+deliver=A Python script that reads your timetable and attendance, warns which subjects are close to the 75% limit and saves a report
+criteria=Can set up a virtual environment and install packages; Can read and write CSV and JSON files; Writes functions instead of one long script
+career=Python is the working language of data, ML, security and automation roles. Most of their tools assume you can script comfortably.
+vtu=Introduction to Python Programming
+resources=cs50p; py-tutorial
+
+[stage tools]
+title=Git, terminal and developer tooling
+area=SYSTEMS
+level=1
+hours=20
+prereq=
+concepts=Shell navigation and files; git init, add, commit, log; branches and merging; GitHub pull requests; .gitignore; an editor with a debugger
+exercises=Finish the main levels of Learn Git Branching; Resolve a merge conflict deliberately; Use the debugger to step through a loop; Write a README with setup steps
+project=Put all your lab programs on GitHub
+deliver=A public repository with your college lab programs, a README, a sensible folder structure and at least 20 meaningful commits
+criteria=Can create a branch, open a pull request and merge it; Can undo a bad commit without deleting the repo; Uses the terminal for everyday file tasks
+career=Every team uses version control. Recruiters and interviewers often look at your GitHub before anything else.
+vtu=Lab courses (useful across all of them)
+resources=missing; lgb; git-book
+
+[stage dsa-core]
+title=Core data structures and algorithms
+area=DSA
+level=2
+hours=80
+prereq=prog-1
+concepts=Big-O analysis; arrays, strings and two pointers; hashing; stacks and queues; linked lists; recursion; binary search; trees and BST; graphs with BFS and DFS; sorting
+exercises=Solve 60 problems grouped by pattern; Implement a hash map and a BST from scratch once; Visualise sorting and BFS on VisuAlgo before coding them; Explain the time complexity of every solution you submit
+project=Pattern notebook
+deliver=A GitHub repo with your solutions organised by pattern, each with a two-line note on the idea and its complexity
+criteria=Solves most easy problems in under 20 minutes; Can solve medium problems on trees and BFS/DFS; Can state time and space complexity without guessing
+career=Coding rounds for SDE, SDET and many data roles test exactly this. It also makes you write faster code in real projects.
+vtu=Data Structures and Applications; Analysis and Design of Algorithms
+resources=neetcode; visualgo; cses; leetcode
+
+[stage sql]
+title=SQL and relational data
+area=DATABASES
+level=2
+hours=30
+prereq=prog-1
+concepts=SELECT, WHERE, ORDER BY; JOINs; GROUP BY and HAVING; subqueries; keys and constraints; normalisation basics; window functions
+exercises=Finish all SQLBolt lessons; Work through Select Star SQL; Design tables for a college with students, courses and marks; Write the query for each subject's topper
+project=Placement cell database
+deliver=A PostgreSQL schema for companies, drives, students and offers with sample data and 15 answered questions in a SQL file
+criteria=Writes multi-table JOINs without looking up syntax; Can explain why a table is normalised; Uses GROUP BY and window functions correctly
+career=Almost every software and data role touches a relational database. Analysts and data engineers use SQL daily.
+vtu=Database Management Systems
+resources=sqlbolt; selectstar; pg-tutorial
+
+[stage web-http]
+title=How the web works
+area=WEB
+level=1
+hours=15
+prereq=prog-1
+concepts=Client and server; HTTP methods and status codes; headers and cookies; JSON; DNS at a high level; REST conventions
+exercises=Inspect requests in your browser's Network tab for three sites; Call a public API with curl and read the status codes; Explain what happens when you type a URL and press Enter
+project=API explorer notes
+deliver=A short document with captured requests from a real site, explaining each method, status code and header you saw
+criteria=Can explain the difference between GET, POST, PUT and DELETE; Knows what 200, 301, 401, 404 and 500 mean; Can read a JSON response
+career=Backend, frontend, mobile, QA and security work all happen over HTTP. Getting this right early saves confusion later.
+vtu=Computer Networks
+resources=mdn-http; mdn-learn
+
+[stage backend-api]
+title=Build REST APIs with a framework
+area=WEB
+level=2
+hours=50
+prereq=prog-oop; sql; web-http
+concepts=Routing and controllers; request validation; connecting to a database; layered design (controller, service, repository); authentication basics; error handling; integration tests
+exercises=Follow the Spring REST guide end to end; Add validation with clear error messages; Add pagination to a list endpoint; Write tests for success and failure cases
+project=Club and event booking API
+deliver=A Spring Boot or FastAPI service with users, events and bookings, backed by PostgreSQL, with tests and API documentation
+criteria=Your API returns correct status codes for success and every failure; Database access sits behind a repository layer; Tests run with one command
+career=This is the daily work of a backend engineer: turning requirements into endpoints that are correct, safe and maintainable.
+vtu=Software Engineering; Database Management Systems
+resources=spring-rest; fastapi; rm-backend
+
+[stage data-depth]
+title=Databases in depth
+area=DATABASES
+level=3
+hours=40
+prereq=sql
+concepts=Indexes and query plans; transactions and isolation levels; locking; caching with Redis; when to use NoSQL; backups and migrations
+exercises=Use EXPLAIN to speed up a slow query with an index; Reproduce a lost-update bug and fix it with a transaction; Cache an expensive endpoint in Redis and measure the difference; Watch selected CMU 15-445 lectures on indexing and concurrency
+project=Make your API fast
+deliver=A before-and-after write-up showing measured response times for three endpoints, with the indexes, queries and caching you changed
+criteria=Can read a query plan and explain why an index helps; Can explain a race condition and how a transaction prevents it; Uses a cache with a clear invalidation rule
+career=Backend and data engineers are judged on whether systems stay correct and fast under load. This is where that skill is built.
+vtu=Database Management Systems; Operating Systems (concurrency)
+resources=cmu-db; pg-tutorial; redis
+
+[stage backend-capstone]
+title=Ship a backend people actually use
+area=SPECIALIST
+level=0
+hours=60
+prereq=backend-api
+concepts=Deployment to a cloud host; environment configuration and secrets; logging; handling real users and real bugs; documentation
+exercises=Deploy your API with a free tier host; Add structured logging and read your logs after a bug report; Write a short incident note for one real bug
+project=A service for your college or a club
+deliver=A deployed API used by at least ten real people (e.g. event registrations, notes sharing), with a public repo and a README explaining the design
+criteria=Real users depended on it for at least two weeks; You fixed at least one bug reported by a user; Another student can run it from your README
+career=Interviewers value a project that survived real users far more than a tutorial clone. It gives you concrete stories to tell.
+vtu=Mini-project / major project
+resources=rm-backend; docker
+
+[stage sysdesign]
+title=System design fundamentals
+area=SPECIALIST
+level=0
+hours=35
+prereq=backend-api; data-depth
+concepts=Load balancing; caching layers; database replication and sharding; queues and asynchronous work; consistency trade-offs; back-of-the-envelope estimation
+exercises=Design a URL shortener on paper with estimates; Design a chat app and explain how messages are delivered; Compare SQL vs NoSQL for three scenarios
+project=Design document
+deliver=A two-page design document for a campus food-ordering system covering APIs, data model, scaling plan and failure cases
+criteria=Can draw the main components of a web system and explain each; Can explain one trade-off you made and why; Can estimate storage and traffic roughly
+career=Expected for backend roles and increasingly asked even of freshers at product companies.
+vtu=Software Engineering; Computer Networks
+resources=sdp; ddia
+
+[stage web-basics]
+title=HTML and CSS done properly
+area=WEB
+level=1
+hours=40
+prereq=prog-1
+concepts=Semantic HTML; the box model; Flexbox and Grid; responsive design and media queries; forms; browser DevTools
+exercises=Build three Frontend Mentor challenges pixel-close; Make one layout work from 360px phones to desktop; Rebuild a college notice page with semantic tags
+project=Personal portfolio site
+deliver=A responsive multi-section portfolio, hand-written HTML/CSS, deployed online
+criteria=Builds layouts with Flexbox and Grid without trial-and-error; Pages work on a phone and a laptop; Uses semantic elements, not only divs
+career=The visible part of every web product. Frontend engineers spend a lot of time on layout and responsive behaviour.
+vtu=Web technology electives
+resources=mdn-learn; webdev-css; fem
+
+[stage js-core]
+title=JavaScript fundamentals
+area=WEB
+level=2
+hours=50
+prereq=web-basics
+concepts=Values, objects and arrays; functions and closures; the DOM and events; promises and async/await; fetch and error handling; modules
+exercises=Build a to-do app with no framework; Fetch data from a public API and handle loading and errors; Explain closures with your own example; Debug with breakpoints in DevTools
+project=Bus timetable lookup
+deliver=A vanilla JavaScript app that loads route data from JSON, supports search and saves favourites in localStorage
+criteria=Can explain closures and the event loop; Handles failed network calls gracefully; Writes code in modules rather than one file
+career=JavaScript is the language of the browser. Frameworks change but these fundamentals carry over.
+vtu=Web technology electives
+resources=jsinfo; mdn-learn; odin
+
+[stage react]
+title=Component-based UIs with React
+area=WEB
+level=3
+hours=50
+prereq=js-core
+concepts=Components and props; state and effects; lists and keys; forms; routing; data fetching and caching; lifting state
+exercises=Work through the react.dev Learn section; Split one large component into reusable parts; Build a form with validation; Add client-side routing
+project=Study-group finder
+deliver=A React app where students post and join study groups, with routing, forms and data loaded from an API
+criteria=Can explain when a component re-renders; Keeps state in the right component; App has loading, empty and error states
+career=React is widely used in industry for web products. Frontend interviews often include building a component live.
+vtu=Web technology electives; Software Engineering
+resources=react; odin; rm-frontend
+
+[stage fe-quality]
+title=Accessibility, performance and TypeScript
+area=SPECIALIST
+level=0
+hours=30
+prereq=react
+concepts=Keyboard navigation and screen readers; colour contrast; Lighthouse metrics; lazy loading and bundle size; TypeScript types for props and API data
+exercises=Make your app fully keyboard usable; Fix every issue Lighthouse reports above 'minor'; Convert one component tree to TypeScript
+project=Quality pass on your React app
+deliver=A short report with Lighthouse scores before and after, plus the accessibility and TypeScript changes you made
+criteria=App is usable with keyboard only; Can explain two performance fixes you made; Props and API responses are typed
+career=This separates a junior who builds screens from one who builds products people can rely on. Companies increasingly expect TypeScript.
+vtu=Software Engineering
+resources=a11y; ts; webdev-css
+
+[stage fe-capstone]
+title=Ship a polished web product
+area=SPECIALIST
+level=0
+hours=50
+prereq=react
+concepts=Working from a design; deployment; analytics or feedback collection; iterating from real user feedback
+exercises=Get feedback from five users and change something because of it; Deploy with a custom domain or a clean URL; Write a case study of your design decisions
+project=A real tool for students
+deliver=A deployed web app used by real students (e.g. a lab-record checklist or fest schedule), with a case study page
+criteria=At least ten real users; You shipped one change based on user feedback; The case study explains decisions, not just features
+career=A shipped product with real users is the strongest signal in a frontend portfolio.
+vtu=Mini-project / major project
+resources=fem; rm-frontend
+
+[stage kotlin]
+title=Kotlin essentials
+area=SPECIALIST
+level=0
+hours=30
+prereq=prog-1
+concepts=Variables and null safety; functions and lambdas; classes and data classes; collections; coroutines at a basic level
+exercises=Rewrite three of your Java programs in Kotlin; Use null-safety operators instead of null checks; Write a small coroutine that simulates a network call
+project=Expense tracker (console)
+deliver=A Kotlin console app using data classes and collections to track and summarise expenses
+criteria=Writes idiomatic Kotlin rather than Java-in-Kotlin; Understands nullable types; Can use map, filter and groupBy
+career=Kotlin is Google's recommended language for Android development.
+vtu=Mobile application development electives
+resources=kotlin; rm-android
+
+[stage android-ui]
+title=Android apps with Jetpack Compose
+area=SPECIALIST
+level=0
+hours=60
+prereq=kotlin
+concepts=Composables and state; layouts and lists; navigation; ViewModel; Material design; handling configuration changes
+exercises=Complete the first units of Android Basics with Compose; Build a scrollable list with detail screens; Survive screen rotation without losing state
+project=Campus notices app
+deliver=An Android app that shows categorised notices with a detail screen and search, built in Compose
+criteria=Runs on a real phone, not only the emulator; State survives rotation; Navigation works with the back button
+career=This is the core daily work of an Android developer.
+vtu=Mobile application development electives
+resources=android-basics; rm-android
+
+[stage android-data]
+title=Data, networking and architecture on Android
+area=SPECIALIST
+level=0
+hours=40
+prereq=android-ui
+concepts=Room database; Retrofit and JSON; repository pattern; offline-first caching; app architecture layers
+exercises=Persist data with Room; Load remote data and cache it for offline use; Refactor into UI, domain and data layers following the official guide
+project=Offline-first timetable
+deliver=A timetable app that syncs from a JSON endpoint, works offline and shows clear loading and error states
+criteria=App works in airplane mode with cached data; Data access sits behind a repository; Network errors are shown, not swallowed
+career=Unreliable networks are common in India. Teams value developers who handle offline and slow states well.
+vtu=Mobile application development electives; Software Engineering
+resources=android-arch; android-basics
+
+[stage mobile-capstone]
+title=Publish an app
+area=SPECIALIST
+level=0
+hours=50
+prereq=android-data
+concepts=Release builds and signing; Play Console listing; crash reporting; testing on low-end devices; versioning
+exercises=Test on the lowest-end phone you can borrow; Add crash reporting; Prepare store screenshots and a privacy policy
+project=Your app on the Play Store
+deliver=A published app (or internal testing track) with real testers, a public repo and release notes for two versions
+criteria=At least ten real testers; You fixed a crash reported by a user; Startup time is acceptable on a low-end phone
+career=A published app with real users and updates is concrete proof for mobile roles.
+vtu=Mini-project / major project
+resources=android-basics; rm-android
+
+[stage stats]
+title=Statistics you can apply
+area=MATH_STATS
+level=2
+hours=40
+prereq=
+concepts=Descriptive statistics; distributions; sampling and the central limit theorem; hypothesis testing and p-values; correlation vs causation; confidence intervals
+exercises=Complete the Khan Academy units on data, probability and inference; Explain a p-value in plain words; Watch StatQuest videos on the topics you find hard; Compute summary stats for a dataset by hand, then in code
+project=Does attendance predict marks?
+deliver=A short analysis of an anonymised class dataset with a clear question, the test you used and an honest conclusion about what it can and cannot show
+criteria=Can choose between mean and median for a reason; Can explain why correlation is not causation with an example; Interprets a p-value correctly
+career=Analysts and ML engineers make decisions from data. Without statistics it is easy to draw confident wrong conclusions.
+vtu=Mathematics for Computer Science; Probability and statistics papers
+resources=khan-stats; statquest
+
+[stage pandas]
+title=Data wrangling with pandas
+area=SPECIALIST
+level=0
+hours=35
+prereq=prog-py
+concepts=DataFrames and Series; selection and filtering; groupby and aggregation; merging; handling missing values; plotting basics
+exercises=Complete the Kaggle Pandas and Data Visualization micro-courses; Clean a messy public dataset; Reproduce three SQL queries in pandas
+project=Bengaluru weather or traffic analysis
+deliver=A notebook that cleans a public dataset, answers five clear questions with charts and explains the findings
+criteria=Cleans data without manual edits; Uses groupby and merge confidently; Every chart has a clear title and takeaway
+career=pandas is a standard tool for analysts, data engineers and ML engineers.
+vtu=Data science and Python electives
+resources=pandas; kaggle-learn
+
+[stage viz-bi]
+title=Dashboards and storytelling
+area=SPECIALIST
+level=0
+hours=30
+prereq=sql
+concepts=Choosing the right chart; dashboard layout; KPIs and business metrics; Power BI data models; presenting to non-technical people
+exercises=Build a dashboard in Power BI Desktop from a CSV; Redesign a cluttered chart; Present a finding in three slides to a friend
+project=Placement statistics dashboard
+deliver=An interactive dashboard on public or anonymised placement data with filters and a one-page summary of insights
+criteria=Each chart answers a specific question; A non-technical person understands it without help; Uses a data model, not one giant table
+career=Data analysts are judged on whether their work changes decisions. Clear dashboards and communication are a large part of that.
+vtu=Data visualisation electives
+resources=powerbi; rm-da; google-da
+
+[stage da-capstone]
+title=Three analyst case studies
+area=SPECIALIST
+level=0
+hours=40
+prereq=pandas; viz-bi; stats
+concepts=Framing a business question; end-to-end analysis; writing recommendations; reproducibility
+exercises=Pick three datasets from different domains; For each, write the question before you look at the data; Get feedback on one write-up from a senior or teacher
+project=Analyst portfolio
+deliver=Three published case studies (notebook plus write-up), each ending with a recommendation and its limitations
+criteria=Each case study starts from a question, not a dataset; Conclusions are supported and limitations stated; Someone else can rerun your work
+career=This is the portfolio analyst recruiters ask about.
+vtu=Major project; Data science electives
+resources=kaggle-learn; rm-da
+
+[stage linux]
+title=Linux and the shell in depth
+area=SYSTEMS
+level=2
+hours=30
+prereq=tools
+concepts=Files, permissions and ownership; processes and signals; package management; shell scripting; SSH and keys; systemd services; logs
+exercises=Complete OverTheWire Bandit up to level 15; Write a backup script that runs daily; Set up SSH key login to a VM; Read system logs to find why a service failed
+project=Home server
+deliver=A Linux VM or old laptop running a small service (e.g. a file share or your API) with a setup script and notes
+criteria=Comfortable doing everyday tasks without a GUI; Can fix a permission problem; Can write a shell script with arguments and error checks
+career=Servers, containers and cloud machines run Linux. DevOps, cloud, security and data engineers live in the terminal.
+vtu=Operating Systems; Unix/Linux labs
+resources=bandit; missing; rm-devops
+
+[stage net]
+title=Networking fundamentals
+area=SYSTEMS
+level=3
+hours=35
+prereq=linux
+concepts=OSI and TCP/IP models; IP addressing and subnets; TCP vs UDP; DNS; HTTP and TLS; ports and firewalls; packet capture
+exercises=Subnet ten addresses by hand; Capture and explain a DNS lookup and an HTTP request in Wireshark; Use ping, traceroute and dig to diagnose a broken connection; Work through selected Kurose & Ross labs
+project=Network troubleshooting journal
+deliver=Write-ups of five network problems you diagnosed (real or simulated), each with packet captures and the root cause
+criteria=Can explain what happens from typing a URL to seeing a page; Can read a packet capture; Can subnet without a calculator
+career=Cloud, DevOps and security work constantly involves networks. Many outages and attacks are network problems.
+vtu=Computer Networks
+resources=kurose; wireshark
+
+[stage containers]
+title=Containers with Docker
+area=SPECIALIST
+level=0
+hours=25
+prereq=linux
+concepts=Images and containers; Dockerfiles; volumes and networks; Docker Compose; image size and layers; registries
+exercises=Containerise one of your apps; Run an app plus database with Compose; Cut an image's size in half
+project=Containerised multi-service app
+deliver=Your API, database and a frontend running with one docker compose up command, documented in a README
+criteria=Can write a Dockerfile from scratch; Data persists across container restarts; Another student can run it with one command
+career=Containers are now the standard way to package and ship software in many companies.
+vtu=Cloud computing electives
+resources=docker; rm-devops
+
+[stage cicd]
+title=Continuous integration and delivery
+area=SPECIALIST
+level=0
+hours=20
+prereq=tools
+concepts=Build pipelines; running tests on every push; artifacts; secrets in CI; deployment workflows; branch protection
+exercises=Add a GitHub Actions workflow that runs tests; Fail the build on a lint error; Deploy automatically on merge to main
+project=Automated pipeline
+deliver=A repository where every push runs tests and every merge deploys, with the workflow files explained in the README
+criteria=Broken code cannot be merged; Secrets are not committed; You can read a failing pipeline log and fix it
+career=Automating builds and tests is a core DevOps and SDET skill and expected of most developers.
+vtu=Software Engineering; DevOps electives
+resources=gha; rm-devops
+
+[stage k8s-iac]
+title=Kubernetes and infrastructure as code
+area=SPECIALIST
+level=0
+hours=50
+prereq=containers
+concepts=Pods, deployments and services; scaling and rolling updates; config and secrets; Terraform providers, resources and state; plan and apply
+exercises=Complete the Kubernetes Basics tutorial; Deploy your containerised app to a local cluster; Provision a VM and network with Terraform, then destroy it
+project=Infrastructure in code
+deliver=Terraform files and Kubernetes manifests that recreate your app's whole environment from scratch, with a teardown command
+criteria=Can roll out an update without downtime; Environment can be recreated from code alone; Understands Terraform state
+career=Modern infrastructure is defined in code. This is central to DevOps and cloud roles.
+vtu=Cloud computing electives
+resources=k8s; terraform
+
+[stage observability]
+title=Monitoring and observability
+area=SPECIALIST
+level=0
+hours=20
+prereq=containers
+concepts=Metrics, logs and traces; Prometheus queries; alerting rules; dashboards; SLOs
+exercises=Expose metrics from your app; Write an alert for high error rates; Build a dashboard showing latency and errors
+project=Monitored service
+deliver=Your app with metrics, an alert and a dashboard, plus a short note on what you would do when the alert fires
+criteria=Can tell from metrics whether the service is healthy; Alerts fire on real problems, not noise; Can explain an SLO
+career=Keeping systems reliable means knowing when they break. On-call engineers rely on good observability.
+vtu=DevOps / cloud electives
+resources=prometheus; rm-devops
+
+[stage devops-capstone]
+title=End-to-end delivery platform
+area=SPECIALIST
+level=0
+hours=50
+prereq=cicd; k8s-iac
+concepts=Combining CI, containers, infrastructure and monitoring; rollback; cost awareness; documentation
+exercises=Break your deployment on purpose and roll back; Write a runbook for two failure scenarios; Estimate monthly cost of your setup
+project=Push-to-production pipeline
+deliver=A public repo where a push builds, tests, containerises and deploys an app to a cluster with monitoring and a documented rollback
+criteria=A full deploy needs no manual steps; You have rolled back a broken release; The runbook lets someone else handle an incident
+career=This is a compact version of what DevOps engineers build and maintain at work.
+vtu=Major project
+resources=rm-devops; gha; terraform
+
+[stage cloud-fund]
+title=Core cloud services
+area=SPECIALIST
+level=0
+hours=40
+prereq=linux
+concepts=Regions and availability zones; compute, storage and databases; virtual networks; IAM and least privilege; billing and budgets; shared responsibility
+exercises=Complete free introductory paths on AWS Skill Builder or Google Skills; Launch a VM, attach storage and SSH in; Create an IAM user with minimum permissions; Set a budget alert before doing anything else
+project=Three-tier app on the cloud
+deliver=A small web app with a load balancer, an app server and a managed database on one provider's free tier, with an architecture diagram
+criteria=Can explain the main services of one provider; No resource uses more permissions than it needs; You set and tested a billing alert
+career=Cloud engineers design and run systems on these services. Any developer deploying today benefits from knowing them.
+vtu=Cloud computing electives
+resources=aws-sb; gskills; az900
+
+[stage cloud-capstone]
+title=Automated cloud architecture
+area=SPECIALIST
+level=0
+hours=45
+prereq=cloud-fund; k8s-iac
+concepts=Infrastructure as code on a real provider; autoscaling; backups; security groups; cost optimisation
+exercises=Recreate your three-tier app with Terraform; Add autoscaling and test it with load; Restore from a backup
+project=Reproducible cloud deployment
+deliver=Code that builds the full environment on a cloud provider, plus a cost estimate and a security checklist
+criteria=Environment can be destroyed and rebuilt from code; Autoscaling has been tested; Costs stay within the free tier or a stated budget
+career=Shows you can run real infrastructure responsibly, which is the core of cloud roles.
+vtu=Major project
+resources=terraform; aws-sb
+
+[stage cloud-cert]
+title=Entry-level cloud certification
+area=SPECIALIST
+level=0
+hours=40
+prereq=cloud-fund
+optional=true
+concepts=Exam objectives; core services and pricing; security and compliance basics
+exercises=Read the official exam guide; Take a practice test and revise weak areas; Map each objective to something you built
+project=Certification
+deliver=A passed entry certification (optional, paid), linked on your profile
+criteria=Understands every exam objective, not just memorised answers
+career=Optional. Some employers value an entry certification, but projects usually matter more for freshers.
+vtu=Cloud computing electives
+resources=aws-sb; aws-ccp; az900
+
+[stage websec]
+title=Web application security
+area=SPECIALIST
+level=0
+hours=50
+prereq=web-http; linux
+concepts=OWASP Top 10; SQL injection; cross-site scripting; authentication and session flaws; access control; using a proxy to inspect traffic
+exercises=Complete the PortSwigger Academy apprentice labs; Explain each OWASP Top 10 item with an example; Find and fix an injection flaw in your own code
+project=Secure-coding review
+deliver=A security review of one of your own projects, listing vulnerabilities found, how you exploited them in a test copy and how you fixed them
+criteria=Can exploit and explain SQL injection and XSS in a lab; Can explain how to prevent each OWASP Top 10 item; Only tests systems you own or are allowed to test
+career=Most security analyst and application security roles start here. Developers who understand this write safer code.
+vtu=Cryptography and network security; Web technology
+resources=portswigger; owasp; rm-cyber
+
+[stage ctf]
+title=Capture the flag practice
+area=SPECIALIST
+level=0
+hours=60
+prereq=linux; net
+concepts=Forensics; reverse engineering basics; cryptography challenges; web exploitation; Linux privilege escalation; writing up solutions
+exercises=Solve 30 picoCTF problems across categories; Complete beginner rooms on TryHackMe; Join one live CTF with your college team
+project=Write-up collection
+deliver=A blog or repo with ten clear write-ups of solved challenges, explaining your thinking, not just the flag
+criteria=Has solved problems in at least four categories; Write-ups are clear enough for a beginner to follow; Has taken part in a live CTF
+career=CTFs build hands-on attacker thinking. Security teams often ask candidates about their CTF experience.
+vtu=Cryptography and network security
+resources=pico; thm; bandit
+
+[stage crypto]
+title=Applied cryptography
+area=SPECIALIST
+level=0
+hours=30
+prereq=prog-py
+optional=true
+concepts=Symmetric vs asymmetric encryption; hashing and salting; block cipher modes; common implementation mistakes
+exercises=Complete Cryptopals set 1; Explain why ECB mode is unsafe with an example; Hash passwords correctly in one of your apps
+project=Crypto mistakes demo
+deliver=Code that demonstrates two broken crypto patterns and their correct alternatives
+criteria=Can explain hashing vs encryption; Never invents your own crypto in real code
+career=Useful depth for security roles, and helps any developer avoid serious mistakes.
+vtu=Cryptography and network security
+resources=cryptopals
+
+[stage sec-capstone]
+title=Security lab and portfolio
+area=SPECIALIST
+level=0
+hours=40
+prereq=websec; ctf
+concepts=Setting up a safe lab; logging and detection basics; incident write-ups; responsible disclosure
+exercises=Build an isolated lab with a vulnerable VM; Detect your own attack in the logs; Write an incident report as if for a manager
+project=Home security lab
+deliver=A documented lab setup plus two incident reports covering attack, detection and remediation
+criteria=Lab is isolated from your home network; Reports are clear to a non-expert; You can explain detection as well as attack
+career=Shows both sides of security work, which is what analyst roles need.
+vtu=Major project
+resources=thm; rm-cyber; secplus
+
+[stage c-prog]
+title=C programming for hardware
+area=PROGRAMMING
+level=2
+hours=50
+prereq=
+concepts=Pointers and memory; arrays and strings in C; structs; bitwise operations; the compile and link process; debugging with gdb
+exercises=Do the C weeks of CS50x and their problem sets; Write a function that sets, clears and toggles bits in a register value; Find a memory bug with a debugger
+project=Ring buffer library
+deliver=A tested C ring buffer of the kind used for UART data, with documentation on memory use
+criteria=Comfortable with pointers and pointer arithmetic; Can manipulate individual bits; Debugs crashes with a debugger
+career=Embedded firmware is mostly written in C. Interviews focus heavily on pointers and bit manipulation.
+vtu=Programming in C; Microcontrollers
+resources=cs50x; missing
+
+[stage dig-logic]
+title=Digital logic and computer organisation
+area=ELECTRONICS
+level=1
+hours=40
+prereq=
+concepts=Boolean algebra; combinational circuits; flip-flops and sequential logic; finite state machines; how a CPU executes instructions
+exercises=Build gates up to an ALU in the first Nand2Tetris projects; Design a traffic-light FSM; Trace an instruction through a simple CPU
+project=Nand2Tetris hardware projects
+deliver=Completed Nand2Tetris hardware projects (gates to CPU) in a repo, with notes on each chip
+criteria=Can design a combinational circuit from a truth table; Can draw and explain an FSM; Can explain how a CPU fetches and executes
+career=The base for both embedded and VLSI careers.
+vtu=Digital Design and Computer Organization
+resources=nand2tetris
+
+[stage mcu]
+title=Microcontroller projects
+area=ELECTRONICS
+level=2
+hours=40
+prereq=c-prog; dig-logic
+concepts=GPIO; ADC and sensors; PWM; timers and interrupts; serial debugging; reading datasheets
+exercises=Read a sensor and print values over serial; Drive a motor with PWM; Replace a delay loop with a timer interrupt
+project=Smart plant monitor
+deliver=A microcontroller build that reads soil moisture and light, shows status and logs data, with a circuit diagram and code
+criteria=Uses interrupts instead of busy-waiting; Can find register details in a datasheet; Hardware and wiring are documented
+career=This is hands-on embedded work in miniature.
+vtu=Microcontrollers; Embedded systems
+resources=arduino
+
+[stage protocols]
+title=Communication protocols
+area=ELECTRONICS
+level=3
+hours=35
+prereq=mcu
+concepts=UART; I2C addressing and timing; SPI; reading timing diagrams; using a logic analyser
+exercises=Talk to an I2C sensor and decode the bytes; Drive an SPI display; Capture and decode a transfer with a logic analyser if available
+project=Multi-sensor logger
+deliver=A device reading two sensors over different buses and logging to a display or SD card, with protocol notes
+criteria=Can read and explain a timing diagram; Can debug a non-responding I2C device; Knows when to choose I2C vs SPI
+career=Firmware engineers spend much of their time getting chips to talk to each other.
+vtu=Microcontrollers; Embedded systems
+resources=i2c; arduino
+
+[stage rtos]
+title=Real-time operating systems
+area=SPECIALIST
+level=0
+hours=40
+prereq=mcu
+concepts=Tasks and scheduling; priorities; queues and semaphores; race conditions; timing guarantees
+exercises=Run two FreeRTOS tasks that share a queue; Reproduce and fix a race condition; Measure task timing
+project=Multitasking controller
+deliver=A FreeRTOS project with at least three tasks communicating safely, with a timing analysis
+criteria=Can explain priority inversion; Shared data is protected; Timing requirements are measured, not assumed
+career=Many commercial devices run an RTOS. It is a frequent interview topic for embedded roles.
+vtu=Real-time systems / Embedded systems electives
+resources=freertos
+
+[stage embedded-capstone]
+title=A product-like embedded build
+area=SPECIALIST
+level=0
+hours=60
+prereq=protocols; rtos
+concepts=Power management; reliability; enclosure and wiring; field testing; documentation
+exercises=Run your device continuously for a week and log failures; Measure power use; Write a user guide
+project=Field-tested device
+deliver=A working device tested in a real setting (e.g. lab energy monitoring), with schematics, firmware and a test report
+criteria=Ran for a week without manual resets; Power use is measured; Someone else can rebuild it from your documentation
+career=Demonstrates the full cycle embedded companies care about.
+vtu=Major project
+resources=freertos; arduino
+
+[stage verilog]
+title=Verilog and RTL design
+area=ELECTRONICS
+level=3
+hours=50
+prereq=dig-logic
+concepts=Modules and ports; combinational vs sequential always blocks; blocking vs non-blocking; FSMs in Verilog; testbenches; simulation and waveforms
+exercises=Solve 60 HDLBits problems; Simulate designs with Icarus Verilog or EDA Playground; Write a testbench for each module
+project=UART transmitter and receiver
+deliver=Verilog modules for UART TX/RX with testbenches and waveform screenshots proving correct operation
+criteria=Knows when to use blocking vs non-blocking assignments; Every module has a testbench; Can read and debug waveforms
+career=RTL design is the core of VLSI front-end roles.
+vtu=Digital Design; VLSI design electives
+resources=hdlbits; asicworld; iverilog; edaplay
+
+[stage comp-arch]
+title=Computer architecture
+area=SPECIALIST
+level=0
+hours=50
+prereq=verilog
+concepts=Instruction sets; datapath and control; pipelining and hazards; caches and memory hierarchy
+exercises=Finish the Nand2Tetris CPU projects if not done; Draw a 5-stage pipeline and mark hazards; Calculate cache hit rates for an access pattern
+project=Simple processor in Verilog
+deliver=A small processor (single-cycle or pipelined) in Verilog that runs a test program, with testbench and documentation
+criteria=Can explain pipeline hazards and fixes; Processor passes your test program; Can explain how caches improve performance
+career=Processor and SoC teams expect strong architecture fundamentals.
+vtu=Computer Organization and Architecture
+resources=nand2tetris; chipverify
+
+[stage verification]
+title=Design verification
+area=SPECIALIST
+level=0
+hours=50
+prereq=verilog
+concepts=SystemVerilog basics; constrained random testing; assertions; functional coverage; UVM overview
+exercises=Write a SystemVerilog testbench with random stimulus; Add assertions to catch protocol violations; Measure and improve coverage
+project=Verify your UART
+deliver=A SystemVerilog testbench for your UART with assertions and a coverage report
+criteria=Testbench finds a bug you inserted on purpose; Coverage is measured and explained; Understands the role of UVM
+career=Verification roles are a large share of VLSI jobs.
+vtu=VLSI design electives
+resources=chipverify; vacademy; edaplay
+
+[stage vlsi-capstone]
+title=VLSI portfolio project
+area=SPECIALIST
+level=0
+hours=60
+prereq=comp-arch; verification
+concepts=Design specification; RTL; verification plan; synthesis concepts; documentation
+exercises=Write a design spec before coding; Write a verification plan; Present your design to a teacher or peer
+project=Designed and verified IP block
+deliver=A documented design (e.g. FIFO, simple cache or small processor) with spec, RTL, testbench, coverage and lessons learned
+criteria=Spec, RTL and verification are consistent; Coverage goals met; Clearly documented for a reviewer
+career=A complete, verified design is a strong portfolio piece for VLSI interviews.
+vtu=Major project
+resources=chipverify; vacademy
+
+[stage test-fundamentals]
+title=Software testing fundamentals
+area=SPECIALIST
+level=0
+hours=25
+prereq=prog-1
+concepts=Testing levels (unit, integration, end-to-end); test design techniques (boundary values, equivalence classes); bug reports; the test pyramid
+exercises=Write boundary-value test cases for a login form; Write unit tests for one of your projects; Write three clear bug reports for real bugs you find in apps
+project=Test plan
+deliver=A test plan and test cases for a real app you use, plus five well-written bug reports
+criteria=Can design test cases systematically; Bug reports include steps, expected and actual results; Can explain the test pyramid
+career=The thinking behind all QA and SDET work.
+vtu=Software Engineering; Software Testing
+resources=rm-qa
+
+[stage ui-automation]
+title=UI test automation
+area=SPECIALIST
+level=0
+hours=40
+prereq=test-fundamentals; web-basics
+concepts=Locators; waits and flaky tests; page object model; test data; parallel runs; reports
+exercises=Automate a login and search flow with Playwright or Selenium; Refactor tests into page objects; Find and fix a flaky test
+project=E2E suite for a demo site
+deliver=An automated end-to-end suite with page objects, reports and stable results across ten runs
+criteria=Tests do not depend on sleep calls; Suite passes consistently; New tests are easy to add
+career=Core daily work for SDETs at product companies.
+vtu=Software Testing
+resources=playwright; selenium
+
+[stage api-perf]
+title=API and performance testing
+area=SPECIALIST
+level=0
+hours=30
+prereq=test-fundamentals; web-http
+concepts=Testing REST APIs; schema and contract checks; authentication in tests; load and stress testing; reading latency percentiles
+exercises=Build a Postman collection for a public API; Automate API checks in code; Run a k6 load test and explain p95 latency
+project=API quality report
+deliver=Automated API tests plus a load-test report for one of your services, with findings and recommendations
+criteria=API tests cover failure cases; Can explain p50 vs p95 latency; Load test has a clear goal and result
+career=Backend-heavy products need SDETs who can test beyond the UI.
+vtu=Software Testing
+resources=postman; k6
+
+[stage sdet-capstone]
+title=Test framework in CI
+area=SPECIALIST
+level=0
+hours=45
+prereq=ui-automation; api-perf; cicd
+concepts=Framework design; reporting; running in CI; test data management; flaky test policy
+exercises=Run your suite on every push; Publish test reports from CI; Write a contributing guide for your framework
+project=Reusable test framework
+deliver=A public framework covering UI and API tests, running in GitHub Actions with readable reports
+criteria=Runs automatically on every push; Reports show what failed and why; Another student can add a test using your guide
+career=Building and maintaining frameworks is what distinguishes an SDET from a manual tester.
+vtu=Major project
+resources=gha; playwright
+
+[stage product-sense]
+title=Product thinking and user research
+area=SPECIALIST
+level=0
+hours=30
+prereq=
+concepts=Problems vs solutions; user interviews without leading questions; personas and jobs-to-be-done; prioritisation; writing a one-page spec
+exercises=Interview five students about a real problem using Mom Test principles; Write teardowns of three apps you use; Prioritise ten feature ideas and justify the order
+project=Problem discovery report
+deliver=A report from ten user interviews on one campus problem, with insights, a proposed solution and what you would not build
+criteria=Interview questions do not lead the user; Insights are backed by quotes or patterns; Spec is one page and clear
+career=Product managers decide what to build. Good discovery prevents teams wasting months on the wrong thing.
+vtu=Software Engineering; Management electives
+resources=momtest; rm-pm; google-ux
+
+[stage tech-fluency]
+title=Technical fluency for product roles
+area=SPECIALIST
+level=0
+hours=30
+prereq=prog-1
+concepts=How web apps are built; APIs and databases at a high level; system design vocabulary; reading engineering trade-offs
+exercises=Explain your favourite app's architecture in a diagram; Read and summarise one system design case; Build a tiny app with a no-code or simple coded backend
+project=Architecture explainer
+deliver=A two-page explanation of how a real product likely works behind the scenes, reviewed by an engineering friend
+criteria=Can follow an engineering discussion; Uses terms like API, latency and cache correctly; Asks useful trade-off questions
+career=APMs work daily with engineers. Technical fluency earns trust and leads to better decisions.
+vtu=Software Engineering
+resources=mdn-http; sdp
+
+[stage pm-capstone]
+title=Own a product from idea to launch
+area=SPECIALIST
+level=0
+hours=40
+prereq=product-sense
+concepts=Roadmapping; working with a team; launch planning; metrics; retrospective
+exercises=Define success metrics before building; Run weekly check-ins with your team; Write a launch plan and a retrospective
+project=Lead a real project
+deliver=A launched club or hackathon product with your spec, roadmap, metrics and retrospective
+criteria=The product launched to real users; You tracked at least one metric; The retrospective is honest about what went wrong
+career=APM programmes look for evidence you have led something real, even if small.
+vtu=Mini-project / major project
+resources=rm-pm
+
+[stage interview-swe]
+title=Software engineering interview preparation
+area=SPECIALIST
+level=0
+hours=40
+prereq=dsa-core
+concepts=Resume and projects; timed problem solving; communicating while coding; behavioural answers; company research
+exercises=Do 50 more problems under time limits; Do two mock interviews with friends; Write STAR stories for three experiences
+project=Interview kit
+deliver=A one-page resume, a list of 10 practised project talking points and records of two mock interviews
+criteria=Solves medium problems in about 30 minutes while explaining; Resume fits on one page; Can talk about every project for five minutes
+career=Converts your skills into offers. Start about two semesters before placements.
+vtu=Placement preparation
+resources=tih; neetcode; leetcode
+
+[stage interview-data]
+title=Data interview preparation
+area=SPECIALIST
+level=0
+hours=25
+prereq=sql
+concepts=SQL interview problems; case and guesstimate questions; presenting a portfolio project; statistics questions
+exercises=Solve 40 SQL interview problems; Practise three guesstimates aloud; Present a case study in ten minutes
+project=Interview kit
+deliver=A one-page resume, a ten-minute portfolio presentation and records of two mock interviews
+criteria=Writes window-function queries under time pressure; Structures guesstimates clearly; Explains your projects concisely
+career=Converts analysis skills into offers. Start about two semesters before placements.
+vtu=Placement preparation
+resources=tih; leetcode; rm-da
+
+[stage math-ml]
+title=Mathematics for machine learning
+area=MATH_STATS
+level=3
+hours=50
+prereq=
+concepts=Vectors and matrices; matrix multiplication and transformations; eigenvectors; derivatives and gradients; chain rule; probability distributions
+exercises=Watch Essence of Linear Algebra and redo its examples in NumPy; Derive the gradient of mean squared error by hand; Implement gradient descent for a straight line from scratch
+project=Linear regression from scratch
+deliver=A notebook implementing linear regression with gradient descent using only NumPy, compared against scikit-learn
+criteria=Can explain what a matrix does to a vector; Can compute a gradient by hand for a simple loss; Your from-scratch model matches the library result
+career=ML engineers need this to understand, debug and improve models instead of just calling libraries.
+vtu=Mathematics for Computer Science; Linear algebra papers
+resources=3b1b-la; khan-stats; d2l
+
+[stage ml-classic]
+title=Classical machine learning
+area=SPECIALIST
+level=0
+hours=60
+prereq=pandas; math-ml
+concepts=Supervised vs unsupervised learning; train/validation/test splits; regression and classification; decision trees and ensembles; overfitting and regularisation; evaluation metrics; feature engineering
+exercises=Complete the Kaggle Intro and Intermediate ML courses; Work through the scikit-learn tutorials; Compare three models on one dataset with cross-validation; Explain precision vs recall with your own example
+project=Predict something useful
+deliver=A notebook that predicts an outcome (e.g. crop yield or bus delays) from public data, with baseline, model comparison and honest error analysis
+criteria=Always compares against a simple baseline; Uses proper validation without data leakage; Chooses a metric that suits the problem
+career=Many ML problems in industry are still solved with classical models. The evaluation discipline here carries into deep learning.
+vtu=Machine Learning
+resources=kaggle-learn; sklearn; statquest; coursera-ml
+
+[stage dl]
+title=Deep learning
+area=SPECIALIST
+level=0
+hours=70
+prereq=ml-classic
+concepts=Neural networks and backpropagation; training loops; CNNs for images; transformers and embeddings; transfer learning; GPUs and batching
+exercises=Watch the 3Blue1Brown neural network series; Train an image classifier in PyTorch; Fine-tune a pretrained model with fast.ai or Hugging Face; Plot and explain training and validation curves
+project=Fine-tuned model
+deliver=A model fine-tuned for a specific task (e.g. Kannada handwritten digit recognition) with a demo and a report on what did and did not work
+criteria=Can write a training loop from scratch; Can diagnose overfitting from curves; Uses transfer learning sensibly
+career=Deep learning powers vision, speech and language products. ML engineers are expected to train and debug these models.
+vtu=Deep Learning electives
+resources=3b1b-nn; fastai; pytorch; d2l; hf-llm
+
+[stage ml-capstone]
+title=End-to-end ML project
+area=SPECIALIST
+level=0
+hours=60
+prereq=dl
+concepts=Problem framing; data collection; model serving behind an API; monitoring; responsible use and bias checks
+exercises=Enter one Kaggle competition and write up your approach; Serve a model behind a simple API; Check your model for performance differences across groups
+project=Deployed ML application
+deliver=A model served behind an API with a small interface, a write-up of data, training, evaluation and limitations, and a public repo
+criteria=Someone can use the model without running a notebook; Limitations and risks are stated; Results are reproducible
+career=Companies hire ML engineers to ship models, not just train them.
+vtu=Major project
+resources=kaggle-comp; fastapi; hf-llm
+
+[stage mlops]
+title=MLOps basics
+area=SPECIALIST
+level=0
+hours=40
+prereq=ml-classic
+optional=true
+concepts=Experiment tracking; model registry; containerised serving; pipeline orchestration; model monitoring and drift
+exercises=Follow the first modules of MLOps Zoomcamp; Track experiments for one project; Containerise a model service
+project=Reproducible ML pipeline
+deliver=A pipeline that retrains, evaluates and redeploys a model with tracked experiments
+criteria=Experiments are reproducible; Model versions are tracked; Serving runs in a container
+career=Growing demand for engineers who can run ML reliably in production.
+vtu=ML / DevOps electives
+resources=mlops-zoom; rm-mlops; docker
+
+[stage interview-ml]
+title=ML interview preparation
+area=SPECIALIST
+level=0
+hours=30
+prereq=ml-classic
+concepts=ML theory questions; coding rounds; ML system design; explaining projects
+exercises=Answer 30 common ML theory questions aloud; Do 40 coding problems; Design an ML system for a recommendation feed on paper
+project=Interview kit
+deliver=A one-page resume, two project deep-dive talks and records of two mock interviews
+criteria=Explains bias-variance and evaluation metrics clearly; Can design a simple ML system end to end; Solves medium coding problems
+career=Converts ML skills into offers. Start about two semesters before placements.
+vtu=Placement preparation
+resources=tih; leetcode; rm-mlops
+
+[stage interview-infra]
+title=DevOps and cloud interview preparation
+area=SPECIALIST
+level=0
+hours=25
+prereq=linux; net
+concepts=Linux troubleshooting; networking scenarios; containers and CI questions; architecture discussions
+exercises=Practise ten troubleshooting scenarios aloud; Explain your capstone architecture in five minutes; Do two mock interviews
+project=Interview kit
+deliver=A one-page resume, an architecture walk-through and records of two mock interviews
+criteria=Diagnoses common Linux and network failures methodically; Explains trade-offs in your designs; Talks clearly about incidents you handled
+career=Converts infrastructure skills into offers.
+vtu=Placement preparation
+resources=tih; rm-devops
+
+[stage interview-sec]
+title=Security interview preparation
+area=SPECIALIST
+level=0
+hours=25
+prereq=websec; net
+concepts=Incident scenarios; networking and web security questions; explaining write-ups; ethics and legal boundaries
+exercises=Walk through three incident scenarios aloud; Explain your best CTF write-up in five minutes; Do two mock interviews
+project=Interview kit
+deliver=A one-page resume, portfolio links and records of two mock interviews
+criteria=Structures incident responses clearly; Explains common attacks and defences; Shows understanding of legal and ethical limits
+career=Converts security skills into offers.
+vtu=Placement preparation
+resources=tih; rm-cyber
+
+[stage interview-hw]
+title=Hardware interview preparation
+area=SPECIALIST
+level=0
+hours=25
+prereq=dig-logic
+concepts=Digital design puzzles; C and pointers (embedded); Verilog coding (VLSI); explaining projects
+exercises=Solve 20 digital design puzzles; Revise C pointer and bit questions or Verilog coding questions; Do two mock interviews
+project=Interview kit
+deliver=A one-page resume, project deep-dives and records of two mock interviews
+criteria=Solves design puzzles methodically; Explains your project at block-diagram and detail level; Writes correct code on paper
+career=Converts hardware skills into offers. Core companies often test fundamentals deeply.
+vtu=Placement preparation
+resources=chipverify; hdlbits; tih
+
+[stage interview-pm]
+title=Product interview preparation
+area=SPECIALIST
+level=0
+hours=25
+prereq=product-sense
+concepts=Product sense questions; estimation; metrics questions; behavioural stories
+exercises=Practise ten product-sense questions aloud; Practise five estimation questions; Do two mock interviews with feedback
+project=Interview kit
+deliver=A one-page resume, three product case studies and records of two mock interviews
+criteria=Structures answers around users and problems; Picks sensible metrics; Tells clear stories about what you led
+career=APM interviews are structured and need specific practice.
+vtu=Placement preparation
+resources=rm-pm; tih
+
+
+[stage pipelines]
+title=Data pipelines and orchestration
+area=SPECIALIST
+level=0
+hours=45
+prereq=prog-py; sql
+concepts=Extract, transform, load; batch vs streaming; idempotent jobs; scheduling and retries; data quality checks; Airflow DAGs
+exercises=Write a Python job that pulls a public API daily and loads it into PostgreSQL; Make the job safe to rerun; Schedule it as an Airflow DAG with retries; Add a data-quality check that fails loudly
+project=Daily public-data pipeline
+deliver=An Airflow-orchestrated pipeline that ingests a public dataset daily, validates it and loads clean tables, with a README and DAG screenshots
+criteria=Rerunning the same day does not duplicate data; Failures are visible and retried; Data-quality checks catch a deliberately broken input
+career=Building and maintaining pipelines like this is the core of a data engineer's job.
+vtu=Database Management Systems; Big data electives
+resources=de-zoom; airflow
+
+[stage bigdata]
+title=Big data processing and streaming
+area=SPECIALIST
+level=0
+hours=40
+prereq=pipelines
+concepts=Distributed processing; Spark DataFrames; partitioning; lazy evaluation; event streaming with Kafka; batch vs stream trade-offs
+exercises=Follow the Spark Quick Start; Process a multi-gigabyte public dataset with PySpark; Explain why partitioning changes run time; Read the Kafka introduction and model a ride-booking event stream
+project=Large dataset processing job
+deliver=A PySpark job that processes a large public dataset into summary tables, with notes on partitioning and run times
+criteria=Can explain how Spark splits work across a cluster; Measured the effect of one optimisation; Can explain when streaming beats batch
+career=Data engineers at scale work with distributed tools like these.
+vtu=Big data analytics electives
+resources=spark; kafka; de-zoom
+
+[stage de-capstone]
+title=Data platform project
+area=SPECIALIST
+level=0
+hours=60
+prereq=pipelines; bigdata
+concepts=Warehouse modelling (star schema); end-to-end pipelines; containerised deployment; documentation and monitoring
+exercises=Design a star schema for your data; Containerise your pipeline; Add alerts for failed runs
+project=End-to-end data platform
+deliver=A complete pipeline from ingestion to warehouse to a dashboard, following the Data Engineering Zoomcamp project format
+criteria=Runs end to end without manual steps; Schema design is documented and justified; Another person can reproduce it
+career=A finished data platform is the strongest portfolio item for data engineering roles.
+vtu=Major project
+resources=de-zoom; docker
+
+# ================================= PATHS =================================
+
+[path backend]
+stages=prog-1; prog-oop; tools; dsa-core; sql; web-http; backend-api; data-depth; backend-capstone; sysdesign; interview-swe
+
+[path frontend]
+stages=prog-1; tools; web-http; web-basics; js-core; react; fe-quality; fe-capstone; dsa-core; interview-swe
+
+[path mobile]
+stages=prog-1; prog-oop; tools; web-http; kotlin; android-ui; sql; android-data; mobile-capstone; dsa-core; interview-swe
+
+[path data-analyst]
+stages=prog-1; prog-py; stats; sql; pandas; viz-bi; da-capstone; interview-data
+
+[path data-engineer]
+stages=prog-1; prog-py; tools; sql; linux; data-depth; pandas; containers; pipelines; bigdata; de-capstone; dsa-core; interview-data
+
+[path ml-engineer]
+stages=prog-1; prog-py; tools; stats; math-ml; pandas; sql; ml-classic; dl; ml-capstone; mlops; dsa-core; interview-ml
+
+[path devops]
+stages=prog-1; prog-py; tools; linux; web-http; net; containers; cicd; k8s-iac; observability; devops-capstone; interview-infra
+
+[path cloud]
+stages=prog-1; tools; linux; web-http; net; cloud-fund; containers; k8s-iac; cloud-capstone; cloud-cert; interview-infra
+
+[path security]
+stages=prog-1; prog-py; tools; linux; web-http; net; websec; ctf; crypto; sec-capstone; interview-sec
+
+[path embedded]
+stages=c-prog; dig-logic; tools; mcu; protocols; rtos; embedded-capstone; interview-hw
+
+[path vlsi]
+stages=prog-1; dig-logic; tools; verilog; comp-arch; verification; vlsi-capstone; interview-hw
+
+[path sdet]
+stages=prog-1; prog-oop; tools; test-fundamentals; web-http; web-basics; ui-automation; sql; api-perf; cicd; sdet-capstone; dsa-core; interview-swe
+
+[path apm]
+stages=product-sense; prog-1; sql; stats; tech-fluency; pm-capstone; interview-pm

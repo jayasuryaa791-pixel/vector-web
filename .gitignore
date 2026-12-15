@@ -1,0 +1,18 @@
+# Build output
+backend/out/
+backend/vector-api.jar
+frontend/node_modules/
+frontend/dist/
+
+# Local data (student profiles, imported snapshots) - never commit
+backend/data-store/
+data-store/
+
+# Secrets - never commit
+.env
+*.env
+!.env.example
+
+# Browser test output (screenshots, API logs)
+e2e/artifacts/
+__pycache__/

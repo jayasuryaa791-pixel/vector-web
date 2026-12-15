@@ -1,0 +1,7 @@
+kind,title,organisation,role_id,location,mode,skills,window,posted_on,min_semester,extra,apply_url,deadline,eligibility,source
+# One row per opportunity. Lines starting with # are ignored. These rows are placeholders: replace them with real, dated listings.
+# apply_url, deadline, eligibility and source are optional but strongly recommended; students see them exactly as written.
+internship,Backend Developer Intern,Example Company,backend,Bengaluru,Hybrid,Java;Spring Boot;SQL,Apply by 31 Jan 2027,2026-12-10,5,6,https://example.com/careers/backend-intern,31 Jan 2027,"B.E. students in semester 5 or later, CSE/ISE",Example Company careers page
+job,Graduate Data Analyst,Example Company,data-analyst,Bengaluru,On-site,SQL;Power BI;Statistics,Campus drive,2026-12-08,7,0,,Campus drive date from placement cell,Final-year students,College placement cell notice
+hackathon,Campus Build Weekend,Example College Club,frontend,Bengaluru,On-site,"JavaScript;React;Teamwork",Registrations close 15 Jan 2027,2026-12-05,1,4,https://example.com/build-weekend,15 Jan 2027,Any semester,Club announcement
+open-source,Example Mentorship Programme,Example Foundation,devops,,Remote,Git;Linux;Docker,Applications in spring,2026-12-01,3,stipend,https://example.com/mentorship,,See programme page,Programme website
