@@ -3,6 +3,9 @@ package com.vector.service;
 import com.vector.json.Json;
 import com.vector.model.Student;
 
+import java.net.URI;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -18,19 +21,66 @@ public final class JdbcStudentRepository implements StudentRepository {
     private final String password;
 
     public JdbcStudentRepository(String url, String user, String password) {
-        this.jdbcUrl = toJdbcUrl(url);
-        this.user = user == null || user.isBlank() ? null : user;
-        this.password = password == null || password.isBlank() ? null : password;
+        DatabaseConfig config = parseDatabaseUrl(url);
+        this.jdbcUrl = config.jdbcUrl();
+        this.user = user == null || user.isBlank() ? config.user() : user;
+        this.password = password == null || password.isBlank() ? config.password() : password;
         initialize();
     }
 
-    private static String toJdbcUrl(String value) {
-        if (value == null || value.isBlank()) throw new IllegalArgumentException("DATABASE_URL is required");
-        if (value.startsWith("jdbc:postgresql://")) return value;
-        if (value.startsWith("postgresql://")) return "jdbc:" + value;
-        if (value.startsWith("postgres://")) return "jdbc:postgresql://" + value.substring("postgres://".length());
-        throw new IllegalArgumentException("DATABASE_URL must be a PostgreSQL connection URL");
+    /**
+     * Neon supplies postgresql://user:password@host/database URLs. JDBC expects
+     * credentials separately, so strip URL user-info and pass it to DriverManager.
+     */
+    private static DatabaseConfig parseDatabaseUrl(String value) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException("DATABASE_URL is required");
+        }
+
+        String uriValue;
+        if (value.startsWith("jdbc:postgresql://")) {
+            uriValue = value.substring("jdbc:".length());
+        } else if (value.startsWith("postgresql://")) {
+            uriValue = value;
+        } else if (value.startsWith("postgres://")) {
+            uriValue = "postgresql://" + value.substring("postgres://".length());
+        } else {
+            throw new IllegalArgumentException("DATABASE_URL must be a PostgreSQL connection URL");
+        }
+
+        try {
+            URI uri = URI.create(uriValue);
+            String authority = uri.getRawAuthority();
+            if (authority == null || uri.getHost() == null) {
+                throw new IllegalArgumentException("DATABASE_URL must include a valid PostgreSQL host");
+            }
+
+            String parsedUser = null;
+            String parsedPassword = null;
+            int at = authority.lastIndexOf('@');
+            if (at >= 0) {
+                String userInfo = authority.substring(0, at);
+                authority = authority.substring(at + 1);
+                int colon = userInfo.indexOf(':');
+                parsedUser = decodeUrlPart(colon < 0 ? userInfo : userInfo.substring(0, colon));
+                if (colon >= 0) parsedPassword = decodeUrlPart(userInfo.substring(colon + 1));
+            }
+
+            String jdbcUrl = "jdbc:postgresql://" + authority
+                    + (uri.getRawPath() == null ? "" : uri.getRawPath())
+                    + (uri.getRawQuery() == null ? "" : "?" + uri.getRawQuery());
+            return new DatabaseConfig(jdbcUrl, parsedUser, parsedPassword);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Invalid PostgreSQL DATABASE_URL", e);
+        }
     }
+
+    private static String decodeUrlPart(String value) {
+        // URLDecoder treats '+' as a space; in URI user-info it is a literal plus.
+        return URLDecoder.decode(value.replace("+", "%2B"), StandardCharsets.UTF_8);
+    }
+
+    private record DatabaseConfig(String jdbcUrl, String user, String password) {}
 
     private Connection connect() throws SQLException {
         if (user == null) return DriverManager.getConnection(jdbcUrl);
