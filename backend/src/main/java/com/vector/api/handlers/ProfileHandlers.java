@@ -20,6 +20,8 @@ import static com.vector.api.mapper.Dto.obj;
 
 /** Profiles, the assessment and recommendations. */
 public class ProfileHandlers extends Handlers {
+    private static final int MAX_INDEXES_PER_ANSWER = 10;
+
 
     public ProfileHandlers(VectorService service) {
         super(service);
@@ -58,14 +60,11 @@ public class ProfileHandlers extends Handlers {
             ProfileId id = profileId(req);
             JsonBody b = JsonBody.parse(req, Set.of("mode", "answers"));
             VectorService.AssessmentMode mode = mode(b.string("mode").orElse(null));
-            Map<String, Integer> answers = new LinkedHashMap<>();
+            Map<String, List<Integer>> answers = new LinkedHashMap<>();
             for (Map.Entry<String, Object> e : b.requiredObject("answers").entrySet()) {
-                if (!(e.getValue() instanceof Long l) || l < 0 || l > 100) {
-                    throw new BadRequest("invalid_answer", "Answer for '" + e.getKey() + "' must be an option index");
-                }
-                answers.put(e.getKey(), l.intValue());
+                answers.put(e.getKey(), optionIndexes(e.getKey(), e.getValue()));
             }
-            Student s = service.submitAssessment(id, mode, answers);
+            Student s = service.submitAnswers(id, mode, answers);
             Map<String, Object> out = obj("profile", profile(id, s));
             if (mode == VectorService.AssessmentMode.FULL) {
                 out.put("recommendations", service.recommendations(id).stream().map(Dto::match).toList());
@@ -83,5 +82,21 @@ public class ProfileHandlers extends Handlers {
 
     private Map<String, Object> profile(ProfileId id, Student s) {
         return Dto.profile(id, s, service.library());
+    }
+
+    /** An answer is one option index, or an array of indexes for a multi-choice question. */
+    private static List<Integer> optionIndexes(String questionId, Object value) {
+        List<Object> raw = value instanceof List<?> list ? new ArrayList<>(list) : List.of(value == null ? "" : value);
+        if (raw.isEmpty() || raw.size() > MAX_INDEXES_PER_ANSWER) {
+            throw new BadRequest("invalid_answer", "Answer for '" + questionId + "' must be an option index or a short array of them");
+        }
+        List<Integer> out = new ArrayList<>();
+        for (Object o : raw) {
+            if (!(o instanceof Long l) || l < 0 || l > 100) {
+                throw new BadRequest("invalid_answer", "Answer for '" + questionId + "' must be an option index or a short array of them");
+            }
+            out.add(l.intValue());
+        }
+        return out;
     }
 }

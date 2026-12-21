@@ -200,6 +200,11 @@ table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .option:hover { border-color: var(--border-strong); background: #fff; }
 .option[aria-checked="true"] { border-color: var(--accent); background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--accent); }
 .option[aria-checked="true"]::before { border: 5px solid var(--accent); background: #fff; }
+/* Multi-choice options (the subject question) use square tick boxes */
+.option[role="checkbox"]::before { border-radius: 4px; }
+.option[role="checkbox"][aria-checked="true"]::before { border: 0; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.option:disabled { opacity: .5; cursor: not-allowed; }
+.option:disabled:hover { border-color: var(--border); background: var(--surface); }
 .option kbd { position: absolute; right: 12px; top: 12px; font: 600 10.5px var(--sans); color: var(--faint); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; }
 .sections { list-style: none; padding: 0; margin: 10px 0 0; }
 .sections li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
@@ -423,3 +428,10 @@ table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .opp-table { border-left: 0; }
 }
 .opp-table td.num .btn { white-space: nowrap; }
+
+/* Results: optional skill-check prompt (a next step, not a warning) */
+.next-step { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 22px;
+  padding: 16px 20px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--surface); }
+.next-step .section-title { margin: 4px 0 6px; font-size: 18px; }
+.next-step .btn { flex: none; }
+@media (max-width: 699px) { .next-step { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px; } }

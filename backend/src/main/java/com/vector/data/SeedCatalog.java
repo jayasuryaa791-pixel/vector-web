@@ -449,84 +449,62 @@ public final class SeedCatalog {
 
     // -------------------------------------------------------------- questions
     //
-    // The questions describe concrete situations and working conditions rather
-    // than personality. Each option adds evidence to WorkTraits (scenarios, work
-    // style) or Domains (technical interest). Roles are matched on those traits.
+    // The career assessment is deliberately short: one interest question, two
+    // scenarios and three work-style questions. Together they ask about every
+    // work trait at least three times (the confidence rule needs two), and the
+    // interest question offers one option per domain. Questions whose options
+    // changed in the shorter version have new ids, so an answer saved against an
+    // old version can never be read as a different option.
 
     private static List<Question> interestQuestions() {
         return List.of(
-                new InterestQuestion("int-1", "You have a free weekend and a laptop. What would you most like to build?", List.of(
-                        Option.of("A web or mobile app my friends would actually use", "SOFTWARE", 1.0, "PRODUCT_QUALITY", 0.3),
-                        Option.of("A dashboard that makes sense of a messy dataset", "DATA_AI", 1.0),
-                        Option.of("A home server that never goes down", "INFRASTRUCTURE", 1.0),
-                        Option.of("A gadget with sensors and a microcontroller", "HARDWARE", 1.0),
-                        Option.of("A solution to a capture-the-flag challenge", "SECURITY", 1.0))),
-                new InterestQuestion("int-2", "Which kind of tech news do you actually click on?", List.of(
-                        Option.of("A new app, framework or developer tool", "SOFTWARE", 1.0),
-                        Option.of("A new AI model and what it can do", "DATA_AI", 1.0),
-                        Option.of("A big outage and how it was fixed", "INFRASTRUCTURE", 1.0, "SECURITY", 0.3),
-                        Option.of("A data breach and how the attackers got in", "SECURITY", 1.0),
-                        Option.of("A new chip, phone processor or robot", "HARDWARE", 1.0),
-                        Option.of("Why a product succeeded or failed", "PRODUCT_QUALITY", 1.0)))
+                new InterestQuestion("int-weekend", "If you had a free weekend and a laptop, which would you most enjoy?", List.of(
+                        Option.of("Building a web or mobile app my friends would actually use", "SOFTWARE", 1.0),
+                        Option.of("Finding patterns in a messy dataset or trying out a new AI model", "DATA_AI", 1.0),
+                        Option.of("Setting up a home server or cloud project that never goes down", "INFRASTRUCTURE", 1.0),
+                        Option.of("Solving a capture-the-flag challenge", "SECURITY", 1.0),
+                        Option.of("Making a gadget with sensors and a microcontroller", "HARDWARE", 1.0),
+                        Option.of("Talking to users and deciding what a product should do", "PRODUCT_QUALITY", 1.0)))
         );
     }
 
     private static List<Question> scenarioQuestions() {
         return List.of(
-                new ScenarioQuestion("sc-1", "The fest registration site goes down an hour before the deadline. Where do you want to be?", List.of(
+                new ScenarioQuestion("sc-site-down", "The fest registration site goes down an hour before the deadline. Where do you want to be?", List.of(
                         Option.of("Reading server logs to find what is failing", "UNDER_THE_HOOD", 0.9, "RELIABILITY", 0.5),
                         Option.of("Fixing the page so people see a clear message instead of a blank screen", "VISIBLE_RESULTS", 1.0),
                         Option.of("Adding capacity so it can't fall over like this again", "RELIABILITY", 1.0, "UNDER_THE_HOOD", 0.4),
                         Option.of("Finding which step broke and writing tests that would have caught it", "ADVERSARIAL", 0.8, "RELIABILITY", 0.3),
+                        Option.of("Checking the data to see how many registrations were lost, and when", "DATA_REASONING", 0.9, "PEOPLE", 0.2),
                         Option.of("Agreeing with the organisers what to cut so registrations continue", "PEOPLE", 1.0))),
-                new ScenarioQuestion("sc-2", "You're given a year of canteen sales data. What do you want to do first?", List.of(
-                        Option.of("Find the patterns: what sells when, and why", "DATA_REASONING", 1.0, "MATH_HEAVY", 0.3),
-                        Option.of("Build a model that predicts tomorrow's demand", "DATA_REASONING", 0.7, "MATH_HEAVY", 1.0),
-                        Option.of("Set up a job that cleans and loads new data every day", "UNDER_THE_HOOD", 0.8, "RELIABILITY", 0.5, "DATA_REASONING", 0.3),
-                        Option.of("Turn it into an app the canteen owner can actually use", "VISIBLE_RESULTS", 0.9, "PEOPLE", 0.3))),
-                new ScenarioQuestion("sc-3", "A classmate's college portal account gets hijacked. What grabs your attention?", List.of(
-                        Option.of("Working out exactly how the attacker got in", "ADVERSARIAL", 1.0, "UNDER_THE_HOOD", 0.4),
-                        Option.of("Hardening the system so it can't happen again", "RELIABILITY", 0.7, "ADVERSARIAL", 0.5),
-                        Option.of("Explaining to everyone what happened and what to do now", "PEOPLE", 0.9),
-                        Option.of("Honestly, I'd rather work on something else"))),
-                new ScenarioQuestion("sc-4", "Your mini-project team needs a direction. Which would you pitch?", List.of(
-                        Option.of("A smart energy meter on a microcontroller", "HARDWARE", 1.0),
-                        Option.of("A simple processor designed and simulated in Verilog", "HARDWARE", 0.9, "MATH_HEAVY", 0.5),
-                        Option.of("A mobile app for campus events", "VISIBLE_RESULTS", 0.9),
-                        Option.of("A recommendation system for the library", "DATA_REASONING", 0.8, "MATH_HEAVY", 0.6),
-                        Option.of("A tool that deploys and monitors other teams' projects", "RELIABILITY", 0.8, "UNDER_THE_HOOD", 0.6))),
-                new ScenarioQuestion("sc-5", "Something you built works, but it's slow. What would you enjoy most?", List.of(
-                        Option.of("Profiling it to find the exact bottleneck", "UNDER_THE_HOOD", 0.9, "MATH_HEAVY", 0.3),
-                        Option.of("Fixing the parts users actually notice", "VISIBLE_RESULTS", 0.8, "DATA_REASONING", 0.3),
-                        Option.of("Writing a load test that shows when it breaks", "ADVERSARIAL", 0.7, "RELIABILITY", 0.5),
-                        Option.of("Deciding with the team whether speed matters more than the next feature", "PEOPLE", 0.9)))
+                new ScenarioQuestion("sc-project-pitch", "Your mini-project team needs a direction. Which would you pitch?", List.of(
+                        Option.of("A smart energy meter on a microcontroller", "HARDWARE", 1.0, "RELIABILITY", 0.3),
+                        Option.of("A mobile app for campus events", "VISIBLE_RESULTS", 0.9, "PEOPLE", 0.2),
+                        Option.of("A model that predicts which library books students will borrow next", "DATA_REASONING", 0.7, "MATH_HEAVY", 1.0, "UNDER_THE_HOOD", 0.3),
+                        Option.of("A tool that deploys and monitors other teams' projects", "RELIABILITY", 0.8, "UNDER_THE_HOOD", 0.6),
+                        Option.of("A scanner that finds security holes in a test website", "ADVERSARIAL", 1.0, "UNDER_THE_HOOD", 0.4),
+                        Option.of("Surveying students to decide which app the college really needs", "PEOPLE", 1.0, "DATA_REASONING", 0.3)))
         );
     }
 
     private static List<Question> workStyleQuestions() {
         return List.of(
-                new WorkStyleQuestion("ws-1", "Which working week sounds better?", List.of(
-                        Option.of("Long stretches of focused, solo problem-solving", "UNDER_THE_HOOD", 0.6, "MATH_HEAVY", 0.4, "PEOPLE", 0.0),
-                        Option.of("A mix of building things and discussing with teammates", "VISIBLE_RESULTS", 0.3, "UNDER_THE_HOOD", 0.3, "PEOPLE", 0.5),
-                        Option.of("Mostly conversations, interviews and decisions, with little coding", "PEOPLE", 1.0))),
-                new WorkStyleQuestion("ws-2", "Some roles occasionally need you to fix a live system at night. How do you feel about that?", List.of(
-                        Option.of("Fine. I like being the one who keeps things running", "RELIABILITY", 1.0),
-                        Option.of("Occasionally is okay", "RELIABILITY", 0.5),
-                        Option.of("I'd strongly prefer roles without it", "RELIABILITY", 0.0))),
-                new WorkStyleQuestion("ws-3", "How much maths would you like in your daily work?", List.of(
-                        Option.of("I'd enjoy it being central", "MATH_HEAVY", 1.0),
-                        Option.of("Some is fine", "MATH_HEAVY", 0.5),
-                        Option.of("As little as possible", "MATH_HEAVY", 0.0))),
-                new WorkStyleQuestion("ws-4", "What would you rather show at the end of a month?", List.of(
+                new WorkStyleQuestion("ws-month-end", "What would you rather show at the end of a month?", List.of(
                         Option.of("Something people can see and use", "VISIBLE_RESULTS", 1.0),
                         Option.of("A system that is faster or more reliable than before", "UNDER_THE_HOOD", 0.7, "RELIABILITY", 0.5),
                         Option.of("A finding or model that changed a decision", "DATA_REASONING", 1.0),
-                        Option.of("A working device or chip design", "HARDWARE", 1.0),
-                        Option.of("Serious problems you found before users did", "ADVERSARIAL", 1.0))),
-                new WorkStyleQuestion("ws-5", "Soldering, oscilloscopes and datasheets as part of your job: how does that sound?", List.of(
-                        Option.of("That's exactly what I want", "HARDWARE", 1.0),
-                        Option.of("Interesting, but not as my main work", "HARDWARE", 0.4),
-                        Option.of("I'd rather stay in software", "HARDWARE", 0.0)))
+                        Option.of("A chip design or device that passed every test", "HARDWARE", 1.0, "ADVERSARIAL", 0.3),
+                        Option.of("Serious problems you found before users did", "ADVERSARIAL", 1.0),
+                        Option.of("A plan the team agreed on, backed by what users told you", "PEOPLE", 1.0, "VISIBLE_RESULTS", 0.2))),
+                new WorkStyleQuestion("ws-week", "Which working week sounds best?", List.of(
+                        Option.of("Long stretches of focused, solo problem-solving", "UNDER_THE_HOOD", 0.6, "MATH_HEAVY", 0.4, "PEOPLE", 0.0),
+                        Option.of("A mix of building things and discussing with teammates", "VISIBLE_RESULTS", 0.3, "UNDER_THE_HOOD", 0.3, "PEOPLE", 0.5),
+                        Option.of("Mostly conversations, interviews and decisions, with little coding", "PEOPLE", 1.0),
+                        Option.of("Hands-on time with circuits, boards and lab equipment", "HARDWARE", 1.0, "UNDER_THE_HOOD", 0.4))),
+                new WorkStyleQuestion("ws-3", "How much maths would you like in your daily work?", List.of(
+                        Option.of("I'd enjoy it being central", "MATH_HEAVY", 1.0),
+                        Option.of("Some is fine", "MATH_HEAVY", 0.5),
+                        Option.of("As little as possible", "MATH_HEAVY", 0.0)))
         );
     }
 }

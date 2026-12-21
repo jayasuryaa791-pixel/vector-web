@@ -28,7 +28,13 @@ export interface Profile {
 export interface Question {
   id: string; type: string; category: string; prompt: string; hint: string;
   options: { index: number; text: string }[];
+  /** How many options may be chosen (1 for most questions). */
+  maxChoices?: number;
+  /** Index of an option that must be chosen on its own, such as "None of these stood out". */
+  exclusiveOption?: number | null;
 }
+/** One option index, or several for a multi-choice question. */
+export type Answer = number | number[];
 export interface QuestionSet { mode: 'full' | 'skills'; count: number; questions: Question[]; notice: string }
 
 export interface SkillGap { area: Coded; have: number; need: number; stage: string | null }

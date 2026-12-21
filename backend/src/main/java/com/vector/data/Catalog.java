@@ -4,7 +4,7 @@ import com.vector.assessment.Assessment;
 import com.vector.assessment.CommitmentQuestion;
 import com.vector.assessment.SkillCheckQuestion;
 import com.vector.assessment.Question;
-import com.vector.assessment.SubjectQuestion;
+import com.vector.assessment.SubjectPreferenceQuestion;
 import com.vector.model.Branch;
 import com.vector.model.Domain;
 import com.vector.model.Role;
@@ -22,7 +22,7 @@ import java.util.Optional;
 
 /** Read-only reference content: roles, subjects and assessment questions. */
 public class Catalog {
-    private static final int MAX_SUBJECT_QUESTIONS = 3;
+    private static final int MAX_SUBJECT_OPTIONS = 6;
 
     private final Map<String, Role> roles = new LinkedHashMap<>();
     private final List<Subject> subjects;
@@ -93,27 +93,33 @@ public class Catalog {
     }
 
     /**
-     * Builds an assessment tailored to the student: technical interests, scenarios,
-     * work style, a skill check, the subjects they have already studied, and the
-     * time they can give. Subject questions only appear for subjects from earlier
-     * semesters of their own branch.
+     * Builds the career assessment: technical interest, problem-solving scenarios,
+     * work style, one question on subjects already studied, and the time the student
+     * can give. The subject question lists subjects from earlier semesters of the
+     * student's own branch, so it is left out in the first semester. Current skills
+     * are asked separately in the skill check ({@link #buildSkillCheck()}).
      */
     public Assessment buildAssessment(Student student) {
         List<Question> list = new ArrayList<>(interestQuestions);
         list.addAll(scenarioQuestions);
         list.addAll(workStyleQuestions);
-        for (SkillArea a : SkillArea.assessed()) {
-            list.add(new SkillCheckQuestion(a));
+        List<Subject> studied = subjectsStudied(student);
+        if (!studied.isEmpty()) {
+            list.add(new SubjectPreferenceQuestion(studied));
         }
-        subjects.stream()
+        list.add(new CommitmentQuestion());
+        return new Assessment(list);
+    }
+
+    /** Subjects from earlier semesters of the student's branch, the ones feeding the most roles first. */
+    public List<Subject> subjectsStudied(Student student) {
+        return subjects.stream()
                 .filter(s -> s.offeredTo(student.getBranch()) && s.getSemester() < student.getSemester())
                 .sorted(Comparator.comparingInt((Subject s) -> s.getRoleUsage().size()).reversed()
                         .thenComparing(Subject::getSemester))
-                .limit(MAX_SUBJECT_QUESTIONS)
+                .limit(MAX_SUBJECT_OPTIONS)
                 .sorted(Comparator.comparingInt(Subject::getSemester))
-                .forEach(s -> list.add(new SubjectQuestion(s)));
-        list.add(new CommitmentQuestion());
-        return new Assessment(list);
+                .toList();
     }
 
     /** Just the skill check and weekly time, for updating a roadmap without redoing everything. */

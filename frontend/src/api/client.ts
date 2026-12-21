@@ -1,5 +1,5 @@
 import type {
-  Meta, Profile, QuestionSet, Recommendations, Match, RoleDetail, Roadmap, RoadmapList,
+  Answer, Meta, Profile, QuestionSet, Recommendations, Match, RoleDetail, Roadmap, RoadmapList,
   RoleListItem, OpportunityList, Market, SubjectInfo, ImportOutcome,
 } from './types';
 
@@ -54,7 +54,7 @@ export const api = {
     request<Profile>('PATCH', `/profiles/${enc(id)}`, patch),
   questions: (id: string, mode: 'full' | 'skills') =>
     request<QuestionSet>('GET', `/profiles/${enc(id)}/assessment?mode=${mode}`),
-  submit: (id: string, mode: 'full' | 'skills', answers: Record<string, number>) =>
+  submit: (id: string, mode: 'full' | 'skills', answers: Record<string, Answer>) =>
     request<{ profile: Profile; recommendations?: Match[] }>('POST', `/profiles/${enc(id)}/assessment`, { mode, answers }),
   recommendations: (id: string) => request<Recommendations>('GET', `/profiles/${enc(id)}/recommendations`),
   role: (roleId: string, profileId?: string) =>

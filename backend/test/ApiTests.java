@@ -207,8 +207,17 @@ public class ApiTests {
         System.out.println("Assessment");
         Resp qs = get("/api/v1/profiles/" + id + "/assessment");
         expect(qs, 200, null, "get full assessment");
-        check(((Long) qs.at("count")).intValue() == qs.list("questions").size() && qs.list("questions").size() == 23,
-                "semester-3 CSE assessment has 20 core + 3 subject questions (" + qs.list("questions").size() + ")");
+        check(((Long) qs.at("count")).intValue() == qs.list("questions").size() && qs.list("questions").size() == 8,
+                "semester-3 CSE assessment has 8 questions (" + qs.list("questions").size() + ")");
+        check(qs.list("questions").stream().noneMatch(q -> "skillCheck".equals(((Map<?, ?>) q).get("type"))),
+                "the career assessment does not include the skill check");
+        Map<?, ?> subjQ = (Map<?, ?>) qs.list("questions").stream().filter(q -> "subjects-enjoyed".equals(((Map<?, ?>) q).get("id"))).findFirst().orElse(Map.of());
+        int subjOptions = subjQ.isEmpty() ? 0 : ((List<?>) subjQ.get("options")).size();
+        check(Long.valueOf(3).equals(subjQ.get("maxChoices")) && Long.valueOf(subjOptions - 1).equals(subjQ.get("exclusiveOption"))
+                && "None of these stood out".equals(((Map<?, ?>) ((List<?>) subjQ.get("options")).get(subjOptions - 1)).get("text")),
+                "subject question allows 3 choices and marks 'None of these stood out' as exclusive");
+        check(qs.list("questions").stream().filter(q -> q != subjQ).allMatch(q -> Long.valueOf(1).equals(((Map<?, ?>) q).get("maxChoices"))
+                && ((Map<?, ?>) q).get("exclusiveOption") == null), "every other question takes exactly one answer");
         check(!qs.body.contains("weights") && !qs.body.contains("\"value\"") && !qs.body.contains("UNDER_THE_HOOD"),
                 "questions carry no answer weights, so the browser cannot score answers itself");
         check(qs.body.contains("cannot measure aptitude"), "assessment response carries the not-a-verdict notice");
@@ -231,6 +240,18 @@ public class ApiTests {
         textAnswer.put(textAnswer.keySet().iterator().next(), "first");
         expect(json("POST", "/api/v1/profiles/" + id + "/assessment", "{\"answers\":" + Json.write(textAnswer) + "}"), 400, "invalid_answer", "answer given as text");
         expect(json("POST", "/api/v1/profiles/" + id + "/assessment", "{\"mode\":\"full\"}"), 400, "invalid_type", "answers missing");
+        String[][] badMulti = {
+            {"[0,1,2,3]", "four subjects"}, {"[0," + (subjOptions - 1) + "]", "a subject together with 'None of these stood out'"},
+            {"[1,1]", "the same subject twice"}, {"[]", "an empty list"}, {"[0,\"x\"]", "a list containing text"}};
+        for (String[] b : badMulti) {
+            Map<String, Object> m = Json.parseObject(full);
+            m.put("subjects-enjoyed", Json.parse(b[0]));
+            expect(json("POST", "/api/v1/profiles/" + id + "/assessment", "{\"answers\":" + Json.write(m) + "}"), 400, "invalid_answer", "subject answer with " + b[1]);
+        }
+        Map<String, Object> twoForSingle = Json.parseObject(full);
+        twoForSingle.put("ws-3", Json.parse("[0,1]"));
+        expect(json("POST", "/api/v1/profiles/" + id + "/assessment", "{\"answers\":" + Json.write(twoForSingle) + "}"), 400, "invalid_answer", "two answers to a single-choice question");
+
         expect(json("POST", "/api/v1/profiles/" + id + "/assessment", "{\"mode\":\"exam\",\"answers\":{}}"), 400, "invalid_mode", "bad mode in body");
         Resp rec0 = get("/api/v1/profiles/" + id + "/recommendations");
         expect(rec0, 200, null, "recommendations before the assessment");
@@ -246,13 +267,24 @@ public class ApiTests {
         check(first.get("band") != null && first.get("confidence") != null && first.get("reasons") instanceof List
                 && first.get("concerns") instanceof List && first.get("gaps") instanceof List && first.get("alternatives") instanceof List,
                 "each recommendation has band, confidence, reasons, concerns, gaps and alternatives");
-        Map<?, ?> traitsBefore = (Map<?, ?>) submitted.at("profile", "traits");
+        Map<String, Object> listForSingle = Json.parseObject(full);
+        listForSingle.put("ws-3", Json.parse("[2]"));
+        listForSingle.put("subjects-enjoyed", Json.parse("[0,2]"));
+        Resp multiOk = json("POST", "/api/v1/profiles/" + id + "/assessment", "{\"answers\":" + Json.write(listForSingle) + "}");
+        expect(multiOk, 200, null, "two subjects (as a list) and a one-item list for a single-choice question are accepted");
+        Map<?, ?> traitsBefore = (Map<?, ?>) multiOk.at("profile", "traits");
         Resp skills = json("POST", "/api/v1/profiles/" + id + "/assessment", "{\"mode\":\"skills\",\"answers\":" + answersFor(sq, 3) + "}");
         expect(skills, 200, null, "submit skill check only");
         check(skills.obj().get("recommendations") == null && traitsBefore.equals(skills.at("profile", "traits"))
                 && Long.valueOf(3).equals(skills.at("profile", "skills", "PROGRAMMING")) && Long.valueOf(15).equals(skills.at("profile", "weeklyHours")),
                 "skill check updates skills and hours but not work-style answers");
         json("POST", "/api/v1/profiles/" + id + "/assessment", "{\"mode\":\"skills\",\"answers\":" + answersFor(sq, 1) + "}");
+        Map<String, Object> retake = Json.parseObject(full);
+        retake.put("subjects-enjoyed", Json.parse("[" + (subjOptions - 1) + "]"));
+        Resp retaken = json("POST", "/api/v1/profiles/" + id + "/assessment", "{\"mode\":\"full\",\"answers\":" + Json.write(retake) + "}");
+        expect(retaken, 200, null, "retake the career assessment choosing 'None of these stood out'");
+        check(Long.valueOf(1).equals(retaken.at("profile", "skills", "PROGRAMMING")) && Boolean.TRUE.equals(retaken.at("profile", "hasSkillCheck")),
+                "retaking the career assessment keeps the skill check");
         Resp rec = get("/api/v1/profiles/" + id + "/recommendations");
         expect(rec, 200, null, "get recommendations");
         check(Boolean.TRUE.equals(rec.at("assessed")) && rec.list("recommendations").size() == 13, "recommendations reflect the assessment");
@@ -415,6 +447,17 @@ public class ApiTests {
         }
         check(allOk && doneNow.containsAll(stageIds), "8 parallel updates to one profile are all kept (no lost writes)");
 
+        System.out.println("Profiles assessed with the earlier, longer assessment");
+        com.vector.model.Student legacy = new com.vector.model.Student("Legacy", com.vector.model.Branch.CSE, 5);
+        java.util.Map<com.vector.model.WorkTrait, Double> lt = new java.util.EnumMap<>(com.vector.model.WorkTrait.class);
+        java.util.Map<com.vector.model.WorkTrait, Integer> le = new java.util.EnumMap<>(com.vector.model.WorkTrait.class);
+        for (com.vector.model.WorkTrait t : com.vector.model.WorkTrait.values()) { lt.put(t, t.ordinal() % 2 == 0 ? 0.8 : 0.2); le.put(t, 3 + t.ordinal() % 5); }
+        legacy.restoreAssessment(lt, le, java.util.Map.of(com.vector.model.Domain.SOFTWARE, 0.75),
+                java.util.Map.of("dsa", 1.0, "oop-java", 0.0, "dbms", 0.5), java.time.LocalDate.of(2026, 12, 10));
+        legacy.setSkill(com.vector.model.SkillArea.PROGRAMMING, 2);
+        String legacyId = "c".repeat(32);
+        Files.writeString(data.resolve("profiles").resolve(legacyId + ".json"), Json.write(com.vector.service.StudentCodec.encode(legacy)));
+
         System.out.println("Persistence across a restart");
         Resp beforeProfile = get(p);
         Resp beforeRec = get(p + "/recommendations");
@@ -422,6 +465,13 @@ public class ApiTests {
         server.stop();
         server = start(data, TOKEN);
         Resp afterProfile = get(p);
+        Resp legacyProfile = get("/api/v1/profiles/" + legacyId);
+        expect(legacyProfile, 200, null, "a profile stored by the earlier assessment still loads");
+        check(Boolean.TRUE.equals(legacyProfile.at("hasAssessment")) && Long.valueOf(2).equals(legacyProfile.at("skills", "PROGRAMMING")),
+                "its assessment date and skill levels are kept");
+        Resp legacyRec = get("/api/v1/profiles/" + legacyId + "/recommendations");
+        expect(legacyRec, 200, null, "its stored results still produce recommendations");
+        check(legacyRec.list("recommendations").size() == 13 && Boolean.TRUE.equals(legacyRec.at("assessed")), "all 13 roles are ranked for the earlier profile");
         expect(afterProfile, 200, null, "profile still exists after restart");
         check(afterProfile.json.equals(beforeProfile.json), "profile is identical after restart (skills, hours, saved, recent, followed roles)");
         check(get(p + "/recommendations").json.equals(beforeRec.json), "recommendations are identical after restart");

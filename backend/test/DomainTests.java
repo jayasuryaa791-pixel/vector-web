@@ -32,8 +32,8 @@ public class DomainTests {
                 pick = q.getOptions().get(skills.getOrDefault(sc.getArea(), 0));
             } else if (q instanceof CommitmentQuestion) {
                 pick = q.getOptions().get(hoursIdx);
-            } else if (q instanceof SubjectQuestion) {
-                pick = q.getOptions().get(1);
+            } else if (q instanceof SubjectQuestion || q instanceof SubjectPreferenceQuestion) {
+                pick = q.getOptions().get(q instanceof SubjectPreferenceQuestion ? 0 : 1);
             } else {
                 pick = q.getOptions().stream().max(Comparator.comparingDouble(o ->
                         o.weights().entrySet().stream().mapToDouble(e -> e.getValue() * persona.getOrDefault(e.getKey(), -0.3)).sum()))
@@ -42,6 +42,11 @@ public class DomainTests {
             a.answer(i, pick);
         }
         return a;
+    }
+
+    /** Records a separate skill check with the given levels (0 where not given). */
+    static void skillCheck(Catalog cat, Student s, Map<SkillArea, Integer> skills, int hoursIdx) {
+        s.recordSkillCheck(answer(cat.buildSkillCheck(), Map.of(), skills, hoursIdx).evaluate());
     }
 
     static Map<String, Double> p(Object... kv) {
@@ -99,6 +104,7 @@ public class DomainTests {
             if (persona.containsKey("HARDWARE_D")) persona.put("HARDWARE", 1.0);
             Assessment a = answer(cat.buildAssessment(s), persona, beginner, 1);
             s.recordAssessment(a.evaluate(), LocalDate.now());
+            skillCheck(cat, s, beginner, 1);
             List<RoleMatch> rec = ctx.engine().recommend(s, cat.getRoles());
             @SuppressWarnings("unchecked") Set<String> expected = (Set<String>) pr[3];
             String top = rec.get(0).role().getId();
@@ -130,28 +136,87 @@ public class DomainTests {
         s1.recordAssessment(answer(cat.buildAssessment(s1), be, Map.of(), 1).evaluate(), LocalDate.now());
         Map<SkillArea, Integer> expert = new EnumMap<>(SkillArea.class);
         SkillArea.assessed().forEach(x -> expert.put(x, 3));
-        s2.recordAssessment(answer(cat.buildAssessment(s2), be, expert, 1).evaluate(), LocalDate.now());
+        s2.recordAssessment(answer(cat.buildAssessment(s2), be, Map.of(), 1).evaluate(), LocalDate.now());
+        skillCheck(cat, s2, expert, 1);
         Role backend = cat.getRole("backend");
         check(Math.abs(ctx.engine().match(s1, backend).score() - ctx.engine().match(s2, backend).score()) < 1e-9,
                 "current skill level does not change fit score");
         check(ctx.engine().readiness(s2, backend) == 1.0 && ctx.engine().gaps(s2, backend).isEmpty(), "expert has full readiness and no gaps");
         check(s1.getWeeklyHours() == 6, "commitment answer sets weekly hours (6)");
 
-        // Subjects: uniform enjoyment carries no signal; relative enjoyment does
-        Student u1 = new Student("U", Branch.CSE, 5), u2 = new Student("V", Branch.CSE, 5);
-        Assessment ua = answer(cat.buildAssessment(u1), be, Map.of(), 1), ub = answer(cat.buildAssessment(u2), be, Map.of(), 1);
-        for (int i = 0; i < ua.size(); i++) if (ua.get(i) instanceof SubjectQuestion) { ua.answer(i, ua.get(i).getOptions().get(0)); ub.answer(i, ub.get(i).getOptions().get(2)); }
-        u1.recordAssessment(ua.evaluate(), LocalDate.now()); u2.recordAssessment(ub.evaluate(), LocalDate.now());
-        check(ctx.engine().recommend(u1, cat.getRoles()).stream().map(m -> m.role().getId()).toList()
-                .equals(ctx.engine().recommend(u2, cat.getRoles()).stream().map(m -> m.role().getId()).toList()),
-                "enjoying every subject equally (all or none) does not change the ranking");
+        // Shorter assessment: 8 questions (7 in semester 1), skills asked separately
+        check(cat.buildAssessment(new Student("X", Branch.CSE, 1)).size() == 7, "sem-1 assessment has 7 questions, no subject question ("
+                + cat.buildAssessment(new Student("X", Branch.CSE, 1)).size() + ")");
+        Assessment five = cat.buildAssessment(new Student("X", Branch.CSE, 5));
+        check(five.size() == 8, "sem-5 assessment has 8 questions (" + five.size() + ")");
+        boolean noSkillQs = true;
+        for (int i = 0; i < five.size(); i++) noSkillQs &= !(five.get(i) instanceof SkillCheckQuestion);
+        check(noSkillQs, "the career assessment does not include the skill check");
+        Map<WorkTrait, Integer> asked = new EnumMap<>(WorkTrait.class);
+        for (int i = 0; i < five.size(); i++) {
+            if (five.get(i) instanceof TraitQuestion tq) {
+                Set<String> keys = new HashSet<>();
+                tq.getOptions().forEach(o -> keys.addAll(o.weights().keySet()));
+                keys.forEach(k -> asked.merge(WorkTrait.valueOf(k), 1, Integer::sum));
+            }
+        }
+        check(Arrays.stream(WorkTrait.values()).allMatch(t -> asked.getOrDefault(t, 0) >= 2),
+                "every work trait is asked about at least twice, so confidence can still be high " + asked);
+
+        // Subject question: pick up to 3, "None of these stood out" on its own
+        Student su = new Student("U", Branch.CSE, 5);
+        Assessment sa = cat.buildAssessment(su);
+        int si = -1;
+        for (int i = 0; i < sa.size(); i++) if (sa.get(i) instanceof SubjectPreferenceQuestion) si = i;
+        check(si >= 0, "semester-5 assessment has the subject question");
+        SubjectPreferenceQuestion spq = (SubjectPreferenceQuestion) sa.get(si);
+        List<Option> so = spq.getOptions();
+        check(spq.getMaxChoices() == 3 && spq.getExclusiveOptionIndex() == so.size() - 1
+                && so.get(so.size() - 1).text().equals("None of these stood out"), "subject question allows 3 picks plus a 'none' option");
+        check(spq.getSubjects().stream().allMatch(x -> x.getSemester() < 5 && x.offeredTo(Branch.CSE)) && spq.getSubjects().size() <= 6,
+                "subject options come from earlier semesters of the student's branch (" + spq.getSubjects().size() + ")");
+        final int fsi = si;
+        throwsEx(() -> sa.answer(fsi, List.of(so.get(0), so.get(1), so.get(2), so.get(3))), "more than three subjects is rejected");
+        throwsEx(() -> sa.answer(fsi, List.of(so.get(0), so.get(so.size() - 1))), "'None of these stood out' cannot be combined with a subject");
+        throwsEx(() -> sa.answer(fsi, List.of(so.get(0), so.get(0))), "the same subject twice is rejected");
+        throwsEx(() -> sa.answer(fsi, List.of()), "an empty answer is rejected");
+        throwsEx(() -> sa.answer(0, List.of(sa.get(0).getOptions().get(0), sa.get(0).getOptions().get(1))), "single-choice questions reject two answers");
+
+        // Picked subjects become 'enjoyed' (1.0), the other listed ones neutral (0.5)
+        List<Subject> forBackend = spq.getSubjects().stream().filter(x -> x.feedsRole("backend")).limit(3).toList();
+        check(!forBackend.isEmpty(), "some listed subjects feed the backend role");
+        answer(sa, be, Map.of(), 1);
+        sa.answer(si, forBackend.stream().map(x -> so.get(spq.getSubjects().indexOf(x))).toList());
+        su.recordAssessment(sa.evaluate(), LocalDate.now());
+        check(forBackend.stream().allMatch(x -> su.getSubjectRating(x.getId()).orElse(-1) == 1.0),
+                "every picked subject is recorded as enjoyed (" + forBackend.size() + " picked)");
+        check(spq.getSubjects().stream().filter(x -> !forBackend.contains(x)).allMatch(x -> su.getSubjectRating(x.getId()).orElse(-1) == 0.5),
+                "the other listed subjects are recorded as neutral");
+        SubjectMatcher sm = new SubjectMatcher(cat, 0.12);
+        double smBackend = sm.score(su, backend);
+        check(smBackend > 0.5, "liking the subjects a role builds on raises its subject score (" + Math.round(smBackend * 100) / 100.0 + ")");
+        Role apm = cat.getRole("apm");
+        check(sm.score(su, apm) < smBackend, "a role that builds on other subjects scores lower on subjects");
+        check(smBackend <= 0.6 || !sm.explain(su, backend, smBackend).isEmpty(), "a clear subject match is explained");
+
+        Student sn = new Student("N", Branch.CSE, 5);
+        Assessment na = answer(cat.buildAssessment(sn), be, Map.of(), 1);
+        na.answer(si, List.of(so.get(so.size() - 1)));
+        sn.recordAssessment(na.evaluate(), LocalDate.now());
+        check(sn.getSubjectRatings().isEmpty() && sm.score(sn, backend) == 0.5, "'None of these stood out' records no ratings, so subjects stay neutral");
+
+        // Retaking the career assessment keeps the skill check
+        Student rk = new Student("K", Branch.CSE, 4);
+        skillCheck(cat, rk, Map.of(SkillArea.PROGRAMMING, 3, SkillArea.DSA, 2), 2);
+        rk.recordAssessment(answer(cat.buildAssessment(rk), be, Map.of(), 0).evaluate(), LocalDate.now());
+        check(rk.hasSkillCheck() && rk.getSkill(SkillArea.PROGRAMMING) == 3 && rk.getSkill(SkillArea.DSA) == 2,
+                "retaking the career assessment keeps existing skill levels");
+        check(rk.getWeeklyHours() == 3, "retaking the career assessment updates weekly hours");
 
         // Assessment validation
         Assessment inc = cat.buildAssessment(new Student("X", Branch.CSE, 3));
         throwsEx(inc::evaluate, "incomplete assessment cannot be evaluated");
         throwsEx(() -> inc.answer(0, inc.get(1).getOptions().get(0)), "answer from another question is rejected");
-        check(cat.buildAssessment(new Student("X", Branch.CSE, 1)).size() == 20, "sem-1 assessment has no subject questions (" + cat.buildAssessment(new Student("X", Branch.CSE, 1)).size() + ")");
-        check(cat.buildAssessment(new Student("X", Branch.CSE, 5)).size() == 23, "sem-5 assessment adds 3 subject questions");
 
         System.out.println("Roadmap planning");
         Student fresh = new Student("R", Branch.CSE, 3);
@@ -201,7 +266,8 @@ public class DomainTests {
         Student ps = ctx.student() == null ? null : ctx.student();
         ctx.createStudent("Asha", Branch.AIML, 5);
         Student me = ctx.student();
-        me.recordAssessment(answer(cat.buildAssessment(me), p("DATA_REASONING", 1, "MATH_HEAVY", 1), Map.of(SkillArea.PROGRAMMING, 2, SkillArea.MATH_STATS, 1), 2).evaluate(), LocalDate.of(2026, 12, 15));
+        me.recordAssessment(answer(cat.buildAssessment(me), p("DATA_REASONING", 1, "MATH_HEAVY", 1), Map.of(), 2).evaluate(), LocalDate.of(2026, 12, 15));
+        skillCheck(cat, me, Map.of(SkillArea.PROGRAMMING, 2, SkillArea.MATH_STATS, 1), 2);
         me.track("ml-engineer");
         me.setStageDone("prog-py", true);
         me.setCriterionTicked("stats#1", true);
@@ -212,7 +278,7 @@ public class DomainTests {
         Student back = new FileDataStore(home).loadStudent().orElseThrow();
         check(back.getName().equals("Asha") && back.getBranch() == Branch.AIML && back.getSemester() == 5, "profile round-trips");
         check(back.getTraits().equals(me.getTraits()) || maxDiff(back.getTraits(), me.getTraits()) < 1e-3, "work-style answers round-trip");
-        check(back.getSkills().equals(me.getSkills()), "skill check round-trips");
+        check(!me.getSkills().isEmpty() && back.getSkills().equals(me.getSkills()), "skill check round-trips");
         check(back.getWeeklyHours() == 10, "weekly hours round-trip");
         check(back.isStageDone("prog-py") && back.isCriterionTicked("stats#1"), "stage and criteria progress round-trip");
         check(back.getRecentResources().equals(List.of("pandas", "khan-stats")), "recently opened resources round-trip in order");

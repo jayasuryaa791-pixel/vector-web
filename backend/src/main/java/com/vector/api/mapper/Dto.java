@@ -117,7 +117,9 @@ public final class Dto {
         }
         String type = q.getClass().getSimpleName().replace("Question", "");
         return obj("id", q.getId(), "type", Character.toLowerCase(type.charAt(0)) + type.substring(1),
-                "category", q.getCategory(), "prompt", q.getPrompt(), "hint", q.getHint(), "options", opts);
+                "category", q.getCategory(), "prompt", q.getPrompt(), "hint", q.getHint(), "options", opts,
+                "maxChoices", q.getMaxChoices(),
+                "exclusiveOption", q.getExclusiveOptionIndex() < 0 ? null : q.getExclusiveOptionIndex());
     }
 
     // ------------------------------------------------------------------ roles

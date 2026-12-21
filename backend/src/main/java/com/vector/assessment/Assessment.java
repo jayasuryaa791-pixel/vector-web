@@ -8,7 +8,7 @@ import java.util.Optional;
 /** One sitting of the career assessment: an ordered set of questions and the answers given so far. */
 public class Assessment {
     private final List<Question> questions;
-    private final Map<Integer, Option> answers = new HashMap<>();
+    private final Map<Integer, List<Option>> answers = new HashMap<>();
 
     public Assessment(List<Question> questions) {
         if (questions.isEmpty()) {
@@ -26,14 +26,22 @@ public class Assessment {
     }
 
     public void answer(int index, Option option) {
-        if (!questions.get(index).getOptions().contains(option)) {
-            throw new IllegalArgumentException("Option does not belong to this question");
-        }
-        answers.put(index, option);
+        answer(index, List.of(option));
+    }
+
+    /** Records one or more chosen options; the question decides how many it accepts. */
+    public void answer(int index, List<Option> chosen) {
+        questions.get(index).validateChoices(chosen);
+        answers.put(index, List.copyOf(chosen));
     }
 
     public Optional<Option> getAnswer(int index) {
-        return Optional.ofNullable(answers.get(index));
+        List<Option> chosen = answers.get(index);
+        return chosen == null ? Optional.empty() : Optional.of(chosen.get(0));
+    }
+
+    public List<Option> getChoices(int index) {
+        return answers.getOrDefault(index, List.of());
     }
 
     public boolean isAnswered(int index) {
@@ -50,7 +58,7 @@ public class Assessment {
         }
         ScoreSheet sheet = new ScoreSheet();
         for (int i = 0; i < questions.size(); i++) {
-            questions.get(i).apply(answers.get(i), sheet);
+            questions.get(i).applyChoices(answers.get(i), sheet);
         }
         return sheet;
     }

@@ -1,6 +1,7 @@
 package com.vector.service;
 
 import com.vector.assessment.Assessment;
+import com.vector.assessment.Question;
 import com.vector.assessment.Option;
 import com.vector.data.Catalog;
 import com.vector.data.CsvOpportunityImporter;
@@ -36,6 +37,8 @@ import java.security.MessageDigest;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -168,8 +171,19 @@ public class VectorService {
         return mode == AssessmentMode.SKILLS ? catalog.buildSkillCheck() : catalog.buildAssessment(s);
     }
 
-    /** Scores answers given as question id to option index. Every question must be answered exactly once. */
+    /** Scores answers given as question id to a single option index each. */
     public Student submitAssessment(ProfileId id, AssessmentMode mode, Map<String, Integer> answers) {
+        Map<String, List<Integer>> lists = new LinkedHashMap<>();
+        answers.forEach((k, v) -> lists.put(k, v == null ? null : List.of(v)));
+        return submitAnswers(id, mode, lists);
+    }
+
+    /**
+     * Scores answers given as question id to the chosen option indexes. Every
+     * question must be answered exactly once; a multi-choice question (such as the
+     * subject question) accepts up to its own limit of options.
+     */
+    public Student submitAnswers(ProfileId id, AssessmentMode mode, Map<String, List<Integer>> answers) {
         return mutate(id, s -> {
             Assessment a = mode == AssessmentMode.SKILLS ? catalog.buildSkillCheck() : catalog.buildAssessment(s);
             Set<String> expected = new HashSet<>();
@@ -187,13 +201,25 @@ public class VectorService {
                         + " Reload the questions if your profile changed.");
             }
             for (int i = 0; i < a.size(); i++) {
-                List<Option> opts = a.get(i).getOptions();
-                Integer idx = answers.get(a.get(i).getId());
-                if (idx == null || idx < 0 || idx >= opts.size()) {
-                    throw new ValidationException("invalid_answer", "Answer for " + a.get(i).getId()
-                            + " must be an option index from 0 to " + (opts.size() - 1));
+                Question q = a.get(i);
+                List<Option> opts = q.getOptions();
+                List<Integer> indexes = answers.get(q.getId());
+                if (indexes == null || indexes.isEmpty()) {
+                    throw new ValidationException("invalid_answer", "Answer for " + q.getId() + " is missing");
                 }
-                a.answer(i, opts.get(idx));
+                List<Option> chosen = new ArrayList<>();
+                for (Integer idx : indexes) {
+                    if (idx == null || idx < 0 || idx >= opts.size()) {
+                        throw new ValidationException("invalid_answer", "Answer for " + q.getId()
+                                + " must be an option index from 0 to " + (opts.size() - 1));
+                    }
+                    chosen.add(opts.get(idx));
+                }
+                try {
+                    a.answer(i, chosen);
+                } catch (IllegalArgumentException e) {
+                    throw new ValidationException("invalid_answer", "Answer for " + q.getId() + ": " + e.getMessage());
+                }
             }
             if (mode == AssessmentMode.SKILLS) {
                 s.recordSkillCheck(a.evaluate());

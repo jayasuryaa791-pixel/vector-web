@@ -87,6 +87,11 @@ PREFER = ["logs", "bottleneck", "focused, solo", "faster or more reliable", "cle
           "deploys and monitors", "Occasionally", "Some is fine", "stay in software", "home server", "outage"]
 
 def pick_option(page, category):
+    boxes = page.get_by_role("checkbox")
+    if boxes.count():
+        # multi-choice subject question: enjoy the first two listed subjects
+        for i in range(min(2, boxes.count() - 1)): boxes.nth(i).click()
+        return
     opts = page.get_by_role("radio")
     n = opts.count()
     texts = [opts.nth(i).inner_text() for i in range(n)]
@@ -191,8 +196,34 @@ def run(browser, backend):
     sub = last_api("POST", r"/assessment$", m1)
     sent = json.loads(sub["request"])
     check(sub["status"] == 200 and sent["mode"] == "full" and len(sent["answers"]) == total
-          and all(isinstance(v, int) for v in sent["answers"].values()),
+          and all(isinstance(v, int) or (k == "subjects-enjoyed" and isinstance(v, list) and all(isinstance(x, int) for x in v))
+                  for k, v in sent["answers"].items()),
           "answers are sent to the server as option indices only; scoring happens in Java")
+    check(total == 8 and not any(q["type"] == "skillCheck" for q in qset["questions"]),
+          "a semester-3 student answers 8 questions, without the skill check")
+    check(sent["answers"].get("subjects-enjoyed") == [0, 1], "two enjoyed subjects are sent as a list")
+
+    print("Results: optional skill check")
+    expect(page.get_by_role("heading", name="Your results")).to_be_visible()
+    card = page.locator("section.next-step")
+    expect(card).to_be_visible()
+    check("ready as they are" in card.inner_text() and "skill gaps" in card.inner_text(),
+          "results invite an optional skill check and say what it unlocks, without calling results incomplete")
+    check(visible(page.get_by_text("Readiness: shown after the skill check")), "readiness waits for the skill check instead of showing 0")
+    shot(page, "05a-results-before-skill-check", False)
+    card.get_by_role("link", name="Take the skill check").click()
+    page.wait_for_url("**/assessment/take?mode=skills&from=results")
+    sq0 = json.loads(last_api("GET", r"/assessment\?mode=skills")["response"])
+    for i in range(sq0["count"]):
+        expect(page.locator("h1.question-prompt")).to_have_text(sq0["questions"][i]["prompt"])
+        pick_option(page, sq0["questions"][i]["category"])
+        if i < sq0["count"] - 1: page.get_by_role("button", name="Next").click()
+    m1 = mark()
+    page.get_by_role("button", name="Save").click()
+    page.wait_for_url("**/results")
+    check(json.loads(last_api("POST", r"/assessment$", m1)["request"])["mode"] == "skills", "the skill check is saved on its own")
+    expect(page.get_by_role("heading", name="Your results")).to_be_visible()
+    check(page.locator("section.next-step").count() == 0, "after the skill check, the results page returns and the prompt is gone")
 
     print("Results and recommendations")
     expect(page.get_by_role("heading", name="Your results")).to_be_visible()
@@ -469,6 +500,8 @@ def run(browser, backend):
         page.get_by_label(f"Compare {title}").click()
         expect(page.get_by_label(f"Compare {title}")).to_be_checked()
     expect(page.locator(".compare")).to_be_visible()
+    expect(page.locator(".compare")).to_contain_text(recs[0]["role"]["title"])
+    expect(page.locator(".compare")).to_contain_text(recs[1]["role"]["title"])
     ctext = page.locator(".compare").inner_text()
     check(recs[0]["role"]["title"] in ctext and recs[1]["role"]["title"] in ctext and "compare=" in page.url,
           "comparing two roles shows them side by side, kept in the address")

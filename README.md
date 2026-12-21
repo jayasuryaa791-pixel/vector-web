@@ -105,7 +105,8 @@ How the layers stay separate:
 - **Domain** classes import neither HTTP nor JSON. The service layer imports the domain only.
 - **HTTP concerns** live in `api/`. Handlers depend on `ApiRequest`/`ApiResponse`, not on the JDK server.
 - **Moving to Spring Boot** means replacing `JdkHttpAdapter` and `Router` with `@RestController` classes that call the same `VectorService` methods. The domain, service and mappers stay as they are.
-- **Scoring stays on the server.** Assessment answers are sent as option indices and scored by the Java engine. Answer weights are never sent to the browser.
+- **Scoring stays on the server.** Assessment answers are sent as option indices (a short list for the subject question) and scored by the Java engine. Answer weights are never sent to the browser.
+- **Short assessment, separate skill check.** The career assessment has 8 questions (7 in semester 1). Current skills are asked in a separate, optional skill check offered on the Results page; it shapes skill gaps, readiness and the roadmap's starting point, never the ranking. Retaking the assessment keeps skill levels.
 
 ## Security measures in this prototype
 
